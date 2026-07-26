@@ -1,0 +1,25 @@
+# Evidence Register
+
+No implementation evidence exists yet. This register must never list planned files as verified.
+
+| Evidence ID | Work/test | Artifact | State | Verified revision | Notes |
+|---|---|---|---|---|---|
+| EV-0001 | Planning audit | Legacy plan findings plus `evidence/PLAN-AUDIT-20260726/manifest.sha256` | PASSED | PLAN-AUDIT-20260726 | Verifies the initial audit only |
+| EV-0002 | External-source audit | `SOURCE_REGISTER.md` plus `evidence/PLAN-AUDIT-20260726/manifest.sha256` | PASSED | PLAN-AUDIT-20260726 | Sources support planning choices, not implementation |
+| EV-P0-CONTRACT | P0-W01, P0-W02, P0-W03, P0-W04, P0-W05, P0-W06, P0-W07, P0-W11; T-P0-003, T-P0-004 | Accepted planning manifest, schemas, ADRs, traceability, cryptographic vector, and scenario/topology contracts | IN PROGRESS | — | P0 contract evidence |
+| EV-P0-ENV | P0-W08 | Linux environment manifest and smoke output | NOT STARTED | — | Blocks P0 |
+| EV-P0-CTRL | P0-W09 | Controller compatibility run | NOT STARTED | — | Blocks live architecture selection |
+| EV-P0-GIT | P0-W10 | Repository/bootstrap/CI evidence | NOT STARTED | — | No commit without explicit approval |
+| EV-P1-E2E | T-E2E-001 | Golden replay bundle | NOT STARTED | — | P1 exit |
+| EV-P2-NET | T-NET-001, T-NET-002, T-NET-003, T-NET-004, T-NET-005, T-NET-006, T-NET-007 | Safe network/enforcement bundle | NOT STARTED | — | P2 exit; T-NET-006 and T-NET-007 optional |
+| EV-P3-ML | T-ML-001, T-ML-002, T-ML-003, T-ML-004 | Model evaluation bundle | NOT STARTED | — | No metric claims yet |
+| EV-P4-POL | T-POL-001, T-POL-002 | Policy comparison bundle | NOT STARTED | — | No PPO claim yet |
+| EV-P5-E2E | T-E2E-006 | Closed-loop dashboard/demo bundle | NOT STARTED | — | P5 exit |
+| EV-P6-REL | T-REL-001, T-REL-002 | Release evidence bundle | NOT STARTED | — | Release gate |
+
+## Evidence rules
+
+- Evidence paths are immutable by run ID.
+- A failed run is registered and retained.
+- Sanitized release artifacts may be tracked; large/raw evidence remains outside Git with hashes and retrieval instructions.
+- A screenshot alone is not sufficient evidence for a machine-verifiable claim.
