@@ -1,0 +1,21 @@
+{
+  "contract_version": "ScenarioCatalogueV1",
+  "contract_id": "BF-SCENARIO-CATALOGUE-V1",
+  "execution_scope": "isolated_mininet_vm_only",
+  "generator_policy": {
+    "accepted_inputs": ["scenario_id", "logical_target_id", "seed", "bounded_rate_pps", "bounded_duration_s"],
+    "forbidden_inputs": ["raw_address", "arbitrary_shell", "public_address", "unbounded_rate", "unbounded_duration"],
+    "allow_shell": false,
+    "requires_explicit_demo_mode": true,
+    "requires_kill_switch": true,
+    "requires_preflight": true
+  },
+  "scenarios": [
+    {"id": "S-BENIGN-MIXED", "version": "1.0.0", "attack_family": "benign", "label_id": "benign", "sources": ["ext1", "wks1", "wks2"], "logical_target_ids": ["dmz_web_http", "dmz_dns_udp", "corp_database", "corp_file"], "emulation": "http_dns_dummy_login_file_database_activity", "bounds": {"max_duration_s": 120, "max_rate_pps": 20, "max_events": 500}, "ground_truth": {"event_kind": "benign_service_event", "required_fields": ["scenario_id", "event_id", "service_id", "planned_start", "observed_end", "seed", "generator_exit_state"]}},
+    {"id": "S-RECON-PORTSCAN", "version": "1.0.0", "attack_family": "reconnaissance_scan", "label_id": "reconnaissance_scan", "sources": ["att1"], "logical_target_ids": ["dmz_web_http", "dmz_dns_udp", "dmz_dns_tcp"], "emulation": "bounded_connect_or_syn_scan", "bounds": {"max_duration_s": 30, "max_rate_pps": 10, "max_events": 128, "declared_port_list": [53, 80]}, "ground_truth": {"event_kind": "probe", "required_fields": ["scenario_id", "event_id", "source_id", "target_id", "protocol", "port", "planned_start", "observed_end", "seed", "generator_exit_state"]}},
+    {"id": "S-CREDENTIAL-FAIL", "version": "1.0.0", "attack_family": "credential_attack", "label_id": "credential_attack", "sources": ["wks2"], "logical_target_ids": ["dmz_dummy_login"], "emulation": "repeated_failed_logins_to_dummy_lab_service", "bounds": {"max_duration_s": 60, "max_rate_pps": 5, "max_events": 100}, "ground_truth": {"event_kind": "failed_login", "required_fields": ["scenario_id", "event_id", "attempt_id", "outcome", "target_id", "planned_start", "observed_end", "seed", "generator_exit_state"], "real_credentials_permitted": false}},
+    {"id": "S-DOS-BOUNDED", "version": "1.0.0", "attack_family": "denial_of_service", "label_id": "denial_of_service", "sources": ["att1"], "logical_target_ids": ["dmz_web_http"], "emulation": "rate_capped_syn_or_http_burst", "bounds": {"max_duration_s": 30, "max_rate_pps": 100, "max_events": 3000}, "ground_truth": {"event_kind": "bounded_burst", "required_fields": ["scenario_id", "event_id", "target_id", "sent_rate_pps", "sent_count", "planned_start", "observed_end", "seed", "generator_exit_state"]}},
+    {"id": "S-EXFIL-SYNTHETIC", "version": "1.0.0", "attack_family": "exfiltration", "label_id": "exfiltration", "sources": ["wks2"], "logical_target_ids": ["ext_synthetic_sink", "ext_dummy_dns_sink"], "emulation": "synthetic_file_or_dns_like_transfer_to_dummy_external_sink", "bounds": {"max_duration_s": 60, "max_rate_pps": 10, "max_events": 300, "max_payload_bytes": 65536}, "ground_truth": {"event_kind": "synthetic_transfer", "required_fields": ["scenario_id", "event_id", "transfer_or_query_id", "synthetic_payload", "target_id", "planned_start", "observed_end", "seed", "generator_exit_state"]}},
+    {"id": "S-C2-BEACON", "version": "1.0.0", "attack_family": "command_and_control_like_beacon", "label_id": "command_and_control_like_beacon", "sources": ["wks2"], "logical_target_ids": ["ext_synthetic_sink"], "emulation": "low_rate_periodic_requests_with_seeded_jitter_to_dummy_sink", "bounds": {"max_duration_s": 120, "max_rate_pps": 1, "max_events": 120, "max_jitter_s": 5}, "ground_truth": {"event_kind": "beacon", "required_fields": ["scenario_id", "event_id", "beacon_schedule", "target_id", "planned_start", "observed_end", "seed", "generator_exit_state"]}}
+  ]
+}

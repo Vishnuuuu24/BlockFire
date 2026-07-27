@@ -1,0 +1,75 @@
+{
+  "contract_version": "TopologyContractV1",
+  "contract_id": "BF-TOPOLOGY-REFERENCE-V1",
+  "lab_scope": "isolated_mininet_vm_only",
+  "profiles": {
+    "minimal": {
+      "description": "Must-gate profile retaining every zone, protected-service role, benign external client, and simulated attacker.",
+      "host_ids": ["web1", "dns1", "wks1", "wks2", "db1", "fileserv", "scada1", "iot1", "ext1", "att1"]
+    },
+    "scale_12_protected_3_external": {
+      "description": "Optional FR-022 profile with exactly 12 protected and 3 external hosts.",
+      "host_ids": ["web1", "web2", "dns1", "wks1", "wks2", "wks3", "wks4", "db1", "fileserv", "scada1", "iot1", "iot2", "att1", "att2", "ext1"]
+    }
+  },
+  "zones": {
+    "DMZ": {"cidr": "10.77.10.0/24", "edge_switch_id": "sw-dmz"},
+    "CORP": {"cidr": "10.77.20.0/24", "edge_switch_id": "sw-corp"},
+    "OPS": {"cidr": "10.77.30.0/24", "edge_switch_id": "sw-ops"},
+    "EXT": {"cidr": "10.77.40.0/24", "edge_switch_id": "sw-ext"}
+  },
+  "switches": [
+    {"id": "sw-core", "dpid": "0000000000000001", "role": "ovs_core_zone_boundary", "enforcement_point": true},
+    {"id": "sw-dmz", "dpid": "0000000000000010", "role": "dmz_edge", "enforcement_point": false},
+    {"id": "sw-corp", "dpid": "0000000000000020", "role": "corp_edge", "enforcement_point": false},
+    {"id": "sw-ops", "dpid": "0000000000000030", "role": "ops_edge", "enforcement_point": false},
+    {"id": "sw-ext", "dpid": "0000000000000040", "role": "external_edge", "enforcement_point": false}
+  ],
+  "links": [
+    {"a": "sw-core", "a_ofport": 10, "b": "sw-dmz", "b_ofport": 24},
+    {"a": "sw-core", "a_ofport": 20, "b": "sw-corp", "b_ofport": 24},
+    {"a": "sw-core", "a_ofport": 30, "b": "sw-ops", "b_ofport": 24},
+    {"a": "sw-core", "a_ofport": 40, "b": "sw-ext", "b_ofport": 24}
+  ],
+  "hosts": [
+    {"id": "web1", "zone": "DMZ", "role": "public_web", "ipv4": "10.77.10.11", "mac": "02:bf:10:00:00:11", "edge_switch_id": "sw-dmz", "edge_ofport": 1, "profiles": ["minimal", "scale_12_protected_3_external"]},
+    {"id": "web2", "zone": "DMZ", "role": "public_web", "ipv4": "10.77.10.12", "mac": "02:bf:10:00:00:12", "edge_switch_id": "sw-dmz", "edge_ofport": 2, "profiles": ["scale_12_protected_3_external"]},
+    {"id": "dns1", "zone": "DMZ", "role": "public_dns", "ipv4": "10.77.10.53", "mac": "02:bf:10:00:00:53", "edge_switch_id": "sw-dmz", "edge_ofport": 3, "profiles": ["minimal", "scale_12_protected_3_external"]},
+    {"id": "wks1", "zone": "CORP", "role": "workstation_admin", "ipv4": "10.77.20.11", "mac": "02:bf:20:00:00:11", "edge_switch_id": "sw-corp", "edge_ofport": 1, "profiles": ["minimal", "scale_12_protected_3_external"]},
+    {"id": "wks2", "zone": "CORP", "role": "workstation", "ipv4": "10.77.20.12", "mac": "02:bf:20:00:00:12", "edge_switch_id": "sw-corp", "edge_ofport": 2, "profiles": ["minimal", "scale_12_protected_3_external"]},
+    {"id": "wks3", "zone": "CORP", "role": "workstation", "ipv4": "10.77.20.13", "mac": "02:bf:20:00:00:13", "edge_switch_id": "sw-corp", "edge_ofport": 3, "profiles": ["scale_12_protected_3_external"]},
+    {"id": "wks4", "zone": "CORP", "role": "workstation", "ipv4": "10.77.20.14", "mac": "02:bf:20:00:00:14", "edge_switch_id": "sw-corp", "edge_ofport": 4, "profiles": ["scale_12_protected_3_external"]},
+    {"id": "db1", "zone": "CORP", "role": "database", "ipv4": "10.77.20.21", "mac": "02:bf:20:00:00:21", "edge_switch_id": "sw-corp", "edge_ofport": 5, "profiles": ["minimal", "scale_12_protected_3_external"]},
+    {"id": "fileserv", "zone": "CORP", "role": "file_service", "ipv4": "10.77.20.22", "mac": "02:bf:20:00:00:22", "edge_switch_id": "sw-corp", "edge_ofport": 6, "profiles": ["minimal", "scale_12_protected_3_external"]},
+    {"id": "scada1", "zone": "OPS", "role": "operations_controller", "ipv4": "10.77.30.11", "mac": "02:bf:30:00:00:11", "edge_switch_id": "sw-ops", "edge_ofport": 1, "profiles": ["minimal", "scale_12_protected_3_external"]},
+    {"id": "iot1", "zone": "OPS", "role": "operations_device", "ipv4": "10.77.30.21", "mac": "02:bf:30:00:00:21", "edge_switch_id": "sw-ops", "edge_ofport": 2, "profiles": ["minimal", "scale_12_protected_3_external"]},
+    {"id": "iot2", "zone": "OPS", "role": "operations_device", "ipv4": "10.77.30.22", "mac": "02:bf:30:00:00:22", "edge_switch_id": "sw-ops", "edge_ofport": 3, "profiles": ["scale_12_protected_3_external"]},
+    {"id": "att1", "zone": "EXT", "role": "simulated_attacker", "ipv4": "10.77.40.11", "mac": "02:bf:40:00:00:11", "edge_switch_id": "sw-ext", "edge_ofport": 1, "profiles": ["minimal", "scale_12_protected_3_external"]},
+    {"id": "att2", "zone": "EXT", "role": "simulated_attacker", "ipv4": "10.77.40.12", "mac": "02:bf:40:00:00:12", "edge_switch_id": "sw-ext", "edge_ofport": 2, "profiles": ["scale_12_protected_3_external"]},
+    {"id": "ext1", "zone": "EXT", "role": "benign_external_client", "ipv4": "10.77.40.21", "mac": "02:bf:40:00:00:21", "edge_switch_id": "sw-ext", "edge_ofport": 3, "profiles": ["minimal", "scale_12_protected_3_external"]}
+  ],
+  "services": [
+    {"id": "dmz_web_http", "host_id": "web1", "protocol": "tcp", "port": 80, "purpose": "dummy_public_http"},
+    {"id": "dmz_dummy_login", "host_id": "web1", "protocol": "tcp", "port": 8080, "purpose": "dummy_failed_login_only"},
+    {"id": "dmz_dns_udp", "host_id": "dns1", "protocol": "udp", "port": 53, "purpose": "dummy_dns"},
+    {"id": "dmz_dns_tcp", "host_id": "dns1", "protocol": "tcp", "port": 53, "purpose": "dummy_dns"},
+    {"id": "corp_database", "host_id": "db1", "protocol": "tcp", "port": 5432, "purpose": "dummy_database"},
+    {"id": "corp_file", "host_id": "fileserv", "protocol": "tcp", "port": 9443, "purpose": "dummy_file_service"},
+    {"id": "ops_management", "host_id": "scada1", "protocol": "tcp", "port": 8443, "purpose": "dummy_operations_management"},
+    {"id": "ext_synthetic_sink", "host_id": "ext1", "protocol": "tcp", "port": 9443, "purpose": "dummy_synthetic_sink"},
+    {"id": "ext_dummy_dns_sink", "host_id": "ext1", "protocol": "udp", "port": 5353, "purpose": "dummy_dns_like_sink"}
+  ],
+  "connectivity_matrix": [
+    {"id": "management-safety", "precedence": 10, "source": {"kind": "management_endpoint", "ids": ["host-control", "vm-control"]}, "destination": {"kind": "management_endpoint", "ids": ["host-control", "vm-control"]}, "services": ["control_api"], "baseline": "ALLOW", "safety_protected": true},
+    {"id": "ext-public-services", "precedence": 100, "source": {"kind": "zone", "ids": ["EXT"]}, "destination": {"kind": "host", "ids": ["web1", "dns1"]}, "services": ["dmz_web_http", "dmz_dns_udp", "dmz_dns_tcp"], "baseline": "ALLOW", "safety_protected": false},
+    {"id": "ext-to-protected", "precedence": 200, "source": {"kind": "zone", "ids": ["EXT"]}, "destination": {"kind": "zone", "ids": ["CORP", "OPS"]}, "services": ["any"], "baseline": "DENY", "safety_protected": false},
+    {"id": "corp-workstations-approved-services", "precedence": 300, "source": {"kind": "role", "ids": ["workstation", "workstation_admin"]}, "destination": {"kind": "host", "ids": ["web1", "dns1", "db1", "fileserv"]}, "services": ["dmz_web_http", "dmz_dummy_login", "dmz_dns_udp", "dmz_dns_tcp", "corp_database", "corp_file"], "baseline": "ALLOW", "safety_protected": false},
+    {"id": "web-to-database", "precedence": 400, "source": {"kind": "host", "ids": ["web1"]}, "destination": {"kind": "host", "ids": ["db1"]}, "services": ["corp_database"], "baseline": "ALLOW", "safety_protected": false},
+    {"id": "admin-to-ops-with-context", "precedence": 500, "source": {"kind": "host", "ids": ["wks1"]}, "destination": {"kind": "host", "ids": ["scada1"]}, "services": ["ops_management"], "baseline": "ALLOW_WITH_CONTEXT", "safety_protected": false},
+    {"id": "ops-management-deny", "precedence": 600, "source": {"kind": "any", "ids": ["any"]}, "destination": {"kind": "host", "ids": ["scada1"]}, "services": ["ops_management"], "baseline": "DENY", "safety_protected": false},
+    {"id": "default-cross-zone-deny", "precedence": 1000, "source": {"kind": "any", "ids": ["any"]}, "destination": {"kind": "any", "ids": ["any"]}, "services": ["any"], "baseline": "DENY", "safety_protected": false}
+  ],
+  "management_channel": {
+    "adapter_type": "host_only", "endpoints": [{"id": "host-control", "ipv4": "192.0.2.10"}, {"id": "vm-control", "ipv4": "192.0.2.11"}], "service_id": "control_api", "bind_policy": "loopback_or_host_only_allowlist", "protected_from_policy_actions": true
+  }
+}

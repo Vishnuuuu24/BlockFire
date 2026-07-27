@@ -3,8 +3,8 @@
 **Snapshot date:** 2026-07-26  
 **Overall state:** `IN PROGRESS` — P0 execution and environment validation  
 **Active phase:** P0 — Contract and Evidence Freeze  
-**Code state:** No implementation exists in this workspace  
-**Repository state:** Local directory is not yet a Git checkout; public GitHub repository was observed empty during the audit
+**Code state:** P0 verification harness exists; no product runtime, model, API, or enforcement implementation exists.
+**Repository state:** Existing local Git checkout on `main` tracks `origin/main`; P0 bootstrap is uncommitted and under review (EV-P0-GIT).
 
 ## Confirmed
 
@@ -20,8 +20,7 @@
 
 | ID | Question | Why it matters |
 |---|---|---|
-| B-002 | Which Linux/Mininet environment will be the shared reference: provided VM, Ubuntu VM, or native Linux host? | Live capture and OVS enforcement require Linux privileges. |
-| B-005 | Can the accepted checkpoint design pass T-P0-003 with its fixed vector and authenticated receiver contract? | Owner acceptance is recorded; executable audit evidence is still missing. |
+| B-005 | Can the accepted checkpoint design pass T-P0-003 with its fixed vector and authenticated receiver contract? | Fixed-vector/profile checks pass locally; owner review of the P0 contract remains pending. |
 
 ## Monitored, non-blocking inputs
 
@@ -38,14 +37,14 @@
 - [ ] Data schemas and split policy accepted.
 - [ ] Safety/threat model accepted.
 - [ ] Accepted checkpoint design passes T-P0-003: authenticated host-side Ed25519 receiver; implementation remains P1 work.
-- [ ] Reference compute environment confirmed by a successful smoke test.
+- [x] Reference compute environment confirmed by a successful smoke test (`EV-P0-ENV`; T-P0-001).
 - [ ] Requirements, traceability, phase plan, and work ledger have no unresolved P0 contradiction.
 
 ## Next executable work
 
-1. Initialize or clone the Git repository without overwriting these planning artifacts.
-2. Select the Linux reference environment and run its smoke tests.
-3. Build the P0 contract harness and produce the schema, scenario, and cryptographic vectors.
+1. Review the P0-W04/W07/W10/W11 contract artifacts and evidence for acceptance.
+2. Add P0-W05 context fixtures and P0-W06 enforcement/safety contract evidence.
+3. Implement and run the scoped direct-OVS control smoke in the selected Linux environment.
 4. Begin P1 only after the P0 gate is accepted.
 
 ## Evidence boundary

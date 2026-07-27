@@ -1,0 +1,15 @@
+{
+  "contract_version": "ScenarioCatalogueV1",
+  "execution_scope": "isolated_mininet_vm_only",
+  "generator_policy": {
+    "accepted_inputs": ["scenario_id", "logical_target_id", "seed", "bounded_rate_pps", "bounded_duration_s"],
+    "forbidden_inputs": ["raw_address", "arbitrary_shell", "public_address", "unbounded_rate", "unbounded_duration"],
+    "allow_shell": false,
+    "requires_explicit_demo_mode": true,
+    "requires_kill_switch": true,
+    "requires_preflight": true
+  },
+  "scenarios": [
+    {"id": "S-BENIGN-MIXED", "version": "1.0.0", "attack_family": "benign", "label_id": "benign", "sources": ["ext1"], "logical_target_ids": ["dmz_web_http"], "emulation": "http", "bounds": {"max_duration_s": 0, "max_rate_pps": 1000, "max_events": 1}, "ground_truth": {"event_kind": "benign_service_event", "required_fields": ["scenario_id", "event_id", "planned_start", "observed_end", "seed", "generator_exit_state"]}}
+  ]
+}

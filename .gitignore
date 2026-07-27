@@ -1,0 +1,37 @@
+# Operating-system and editor state
+.DS_Store
+.idea/
+.vscode/
+
+# Python build, test, and virtual-environment state
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.venv/
+venv/
+
+# Runtime-generated evidence. Immutable run bundles are retained outside Git and
+# registered by hash, per docs/EVIDENCE_REGISTER.md.
+runs/
+runtime/
+var/
+*.log
+*.sqlite
+*.sqlite3
+
+# Data, captures, trained artifacts, and secrets must never enter this checkout.
+data/
+datasets/
+artifacts/
+models/
+*.pcap
+*.pcapng
+*.key
+*.pem
+*.env
+.env.*
+!.env.example

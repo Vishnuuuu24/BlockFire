@@ -1,0 +1,2 @@
+# P0 contract-harness dependencies. Production/runtime dependencies stay deferred.
+pydantic>=2.12,<3

@@ -1,0 +1,23 @@
+{
+  "contract_version": "LabelMappingV1",
+  "contract_id": "BF-LABEL-MAPPING-V1",
+  "taxonomy": [
+    {"id": "benign", "display_name": "benign", "supervised_eligible": true},
+    {"id": "denial_of_service", "display_name": "denial of service", "supervised_eligible": true},
+    {"id": "reconnaissance_scan", "display_name": "reconnaissance/scan", "supervised_eligible": true},
+    {"id": "credential_attack", "display_name": "credential attack", "supervised_eligible": true},
+    {"id": "exfiltration", "display_name": "exfiltration", "supervised_eligible": true},
+    {"id": "command_and_control_like_beacon", "display_name": "command-and-control-like beacon", "supervised_eligible": true},
+    {"id": "unknown_anomaly", "display_name": "unknown anomaly", "supervised_eligible": false},
+    {"id": "ambiguous_unlabelled", "display_name": "ambiguous/unlabelled", "supervised_eligible": false}
+  ],
+  "scenario_label_mapping": {
+    "S-BENIGN-MIXED": "benign",
+    "S-RECON-PORTSCAN": "reconnaissance_scan",
+    "S-CREDENTIAL-FAIL": "credential_attack",
+    "S-DOS-BOUNDED": "denial_of_service",
+    "S-EXFIL-SYNTHETIC": "exfiltration",
+    "S-C2-BEACON": "command_and_control_like_beacon"
+  },
+  "labeling_rules": {"matching_key": "complete_available_flow_key_plus_time_and_event_id", "ambiguous_overlap_label": "ambiguous_unlabelled", "unknown_anomaly_source": "anomaly_system_outcome", "external_dataset_mapping_requires_review": true}
+}

@@ -1,0 +1,506 @@
+{
+  "$defs": {
+    "FeatureValidityV1": {
+      "additionalProperties": false,
+      "properties": {
+        "active_mean_valid": {
+          "title": "Active Mean Valid",
+          "type": "boolean"
+        },
+        "bwd_iat_valid": {
+          "title": "Bwd Iat Valid",
+          "type": "boolean"
+        },
+        "bwd_stats_valid": {
+          "title": "Bwd Stats Valid",
+          "type": "boolean"
+        },
+        "flow_iat_valid": {
+          "title": "Flow Iat Valid",
+          "type": "boolean"
+        },
+        "fwd_iat_valid": {
+          "title": "Fwd Iat Valid",
+          "type": "boolean"
+        },
+        "fwd_stats_valid": {
+          "title": "Fwd Stats Valid",
+          "type": "boolean"
+        },
+        "idle_mean_valid": {
+          "title": "Idle Mean Valid",
+          "type": "boolean"
+        },
+        "init_win_valid": {
+          "title": "Init Win Valid",
+          "type": "boolean"
+        },
+        "ratio_valid": {
+          "title": "Ratio Valid",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "fwd_stats_valid",
+        "bwd_stats_valid",
+        "flow_iat_valid",
+        "fwd_iat_valid",
+        "bwd_iat_valid",
+        "ratio_valid",
+        "init_win_valid",
+        "active_mean_valid",
+        "idle_mean_valid"
+      ],
+      "title": "FeatureValidityV1",
+      "type": "object"
+    },
+    "FlowNumericFeaturesV1": {
+      "additionalProperties": false,
+      "description": "The exact ordered 30 persistent float64/uint feature fields.",
+      "properties": {
+        "ack_flag_count": {
+          "dtype": "uint64",
+          "maximum": 18446744073709551615,
+          "minimum": 0,
+          "title": "Ack Flag Count",
+          "type": "integer",
+          "unit": "packets"
+        },
+        "active_mean_s": {
+          "dtype": "float64",
+          "minimum": 0.0,
+          "title": "Active Mean S",
+          "type": "number",
+          "unit": "seconds"
+        },
+        "avg_pkt_size_bytes": {
+          "dtype": "float64",
+          "minimum": 0.0,
+          "title": "Avg Pkt Size Bytes",
+          "type": "number",
+          "unit": "bytes"
+        },
+        "bwd_iat_mean_s": {
+          "dtype": "float64",
+          "minimum": 0.0,
+          "title": "Bwd Iat Mean S",
+          "type": "number",
+          "unit": "seconds"
+        },
+        "bwd_iat_std_s": {
+          "ddof": 0,
+          "dtype": "float64",
+          "minimum": 0.0,
+          "title": "Bwd Iat Std S",
+          "type": "number",
+          "unit": "seconds"
+        },
+        "bwd_pkt_len_mean_bytes": {
+          "dtype": "float64",
+          "minimum": 0.0,
+          "title": "Bwd Pkt Len Mean Bytes",
+          "type": "number",
+          "unit": "bytes"
+        },
+        "bwd_pkt_len_std_bytes": {
+          "ddof": 0,
+          "dtype": "float64",
+          "minimum": 0.0,
+          "title": "Bwd Pkt Len Std Bytes",
+          "type": "number",
+          "unit": "bytes"
+        },
+        "down_up_packet_ratio": {
+          "dtype": "float64",
+          "minimum": 0.0,
+          "title": "Down Up Packet Ratio",
+          "type": "number",
+          "unit": "ratio"
+        },
+        "fin_flag_count": {
+          "dtype": "uint64",
+          "maximum": 18446744073709551615,
+          "minimum": 0,
+          "title": "Fin Flag Count",
+          "type": "integer",
+          "unit": "packets"
+        },
+        "flow_bytes_per_s": {
+          "dtype": "float64",
+          "minimum": 0.0,
+          "title": "Flow Bytes Per S",
+          "type": "number",
+          "unit": "bytes/s"
+        },
+        "flow_duration_s": {
+          "dtype": "float64",
+          "minimum": 0.0,
+          "title": "Flow Duration S",
+          "type": "number",
+          "unit": "seconds"
+        },
+        "flow_iat_mean_s": {
+          "dtype": "float64",
+          "minimum": 0.0,
+          "title": "Flow Iat Mean S",
+          "type": "number",
+          "unit": "seconds"
+        },
+        "flow_iat_std_s": {
+          "ddof": 0,
+          "dtype": "float64",
+          "minimum": 0.0,
+          "title": "Flow Iat Std S",
+          "type": "number",
+          "unit": "seconds"
+        },
+        "flow_packets_per_s": {
+          "dtype": "float64",
+          "minimum": 0.0,
+          "title": "Flow Packets Per S",
+          "type": "number",
+          "unit": "packets/s"
+        },
+        "fwd_iat_mean_s": {
+          "dtype": "float64",
+          "minimum": 0.0,
+          "title": "Fwd Iat Mean S",
+          "type": "number",
+          "unit": "seconds"
+        },
+        "fwd_iat_std_s": {
+          "ddof": 0,
+          "dtype": "float64",
+          "minimum": 0.0,
+          "title": "Fwd Iat Std S",
+          "type": "number",
+          "unit": "seconds"
+        },
+        "fwd_pkt_len_max_bytes": {
+          "dtype": "uint32",
+          "maximum": 4294967295,
+          "minimum": 0,
+          "title": "Fwd Pkt Len Max Bytes",
+          "type": "integer",
+          "unit": "bytes"
+        },
+        "fwd_pkt_len_mean_bytes": {
+          "dtype": "float64",
+          "minimum": 0.0,
+          "title": "Fwd Pkt Len Mean Bytes",
+          "type": "number",
+          "unit": "bytes"
+        },
+        "fwd_pkt_len_min_bytes": {
+          "dtype": "uint32",
+          "maximum": 4294967295,
+          "minimum": 0,
+          "title": "Fwd Pkt Len Min Bytes",
+          "type": "integer",
+          "unit": "bytes"
+        },
+        "fwd_pkt_len_std_bytes": {
+          "ddof": 0,
+          "dtype": "float64",
+          "minimum": 0.0,
+          "title": "Fwd Pkt Len Std Bytes",
+          "type": "number",
+          "unit": "bytes"
+        },
+        "idle_mean_s": {
+          "dtype": "float64",
+          "minimum": 0.0,
+          "title": "Idle Mean S",
+          "type": "number",
+          "unit": "seconds"
+        },
+        "init_win_bytes_fwd": {
+          "dtype": "uint32",
+          "maximum": 4294967295,
+          "minimum": 0,
+          "title": "Init Win Bytes Fwd",
+          "type": "integer",
+          "unit": "bytes"
+        },
+        "psh_flag_count": {
+          "dtype": "uint64",
+          "maximum": 18446744073709551615,
+          "minimum": 0,
+          "title": "Psh Flag Count",
+          "type": "integer",
+          "unit": "packets"
+        },
+        "rst_flag_count": {
+          "dtype": "uint64",
+          "maximum": 18446744073709551615,
+          "minimum": 0,
+          "title": "Rst Flag Count",
+          "type": "integer",
+          "unit": "packets"
+        },
+        "syn_flag_count": {
+          "dtype": "uint64",
+          "maximum": 18446744073709551615,
+          "minimum": 0,
+          "title": "Syn Flag Count",
+          "type": "integer",
+          "unit": "packets"
+        },
+        "total_bwd_bytes": {
+          "dtype": "uint64",
+          "maximum": 18446744073709551615,
+          "minimum": 0,
+          "title": "Total Bwd Bytes",
+          "type": "integer",
+          "unit": "bytes"
+        },
+        "total_bwd_packets": {
+          "dtype": "uint64",
+          "maximum": 18446744073709551615,
+          "minimum": 0,
+          "title": "Total Bwd Packets",
+          "type": "integer",
+          "unit": "packets"
+        },
+        "total_fwd_bytes": {
+          "dtype": "uint64",
+          "maximum": 18446744073709551615,
+          "minimum": 0,
+          "title": "Total Fwd Bytes",
+          "type": "integer",
+          "unit": "bytes"
+        },
+        "total_fwd_packets": {
+          "dtype": "uint64",
+          "maximum": 18446744073709551615,
+          "minimum": 0,
+          "title": "Total Fwd Packets",
+          "type": "integer",
+          "unit": "packets"
+        },
+        "urg_flag_count": {
+          "dtype": "uint64",
+          "maximum": 18446744073709551615,
+          "minimum": 0,
+          "title": "Urg Flag Count",
+          "type": "integer",
+          "unit": "packets"
+        }
+      },
+      "required": [
+        "flow_duration_s",
+        "total_fwd_packets",
+        "total_bwd_packets",
+        "total_fwd_bytes",
+        "total_bwd_bytes",
+        "fwd_pkt_len_mean_bytes",
+        "fwd_pkt_len_std_bytes",
+        "fwd_pkt_len_max_bytes",
+        "fwd_pkt_len_min_bytes",
+        "bwd_pkt_len_mean_bytes",
+        "bwd_pkt_len_std_bytes",
+        "flow_bytes_per_s",
+        "flow_packets_per_s",
+        "flow_iat_mean_s",
+        "flow_iat_std_s",
+        "fwd_iat_mean_s",
+        "fwd_iat_std_s",
+        "bwd_iat_mean_s",
+        "bwd_iat_std_s",
+        "syn_flag_count",
+        "fin_flag_count",
+        "rst_flag_count",
+        "psh_flag_count",
+        "ack_flag_count",
+        "urg_flag_count",
+        "down_up_packet_ratio",
+        "avg_pkt_size_bytes",
+        "init_win_bytes_fwd",
+        "active_mean_s",
+        "idle_mean_s"
+      ],
+      "title": "FlowNumericFeaturesV1",
+      "type": "object"
+    },
+    "Protocol": {
+      "enum": [
+        "tcp",
+        "udp",
+        "icmp",
+        "other"
+      ],
+      "title": "Protocol",
+      "type": "string"
+    },
+    "ServicePortBucket": {
+      "enum": [
+        "well_known",
+        "registered",
+        "dynamic",
+        "none"
+      ],
+      "title": "ServicePortBucket",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Persistent model-independent features plus typed flow metadata.",
+  "properties": {
+    "capture_id": {
+      "minLength": 1,
+      "title": "Capture Id",
+      "type": "string"
+    },
+    "correlation_id": {
+      "format": "uuid",
+      "title": "Correlation Id",
+      "type": "string"
+    },
+    "created_at_utc": {
+      "format": "date-time",
+      "title": "Created At Utc",
+      "type": "string"
+    },
+    "emitted_at_utc": {
+      "format": "date-time",
+      "title": "Emitted At Utc",
+      "type": "string"
+    },
+    "extractor_config_hash": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Extractor Config Hash",
+      "type": "string"
+    },
+    "extractor_version": {
+      "minLength": 1,
+      "title": "Extractor Version",
+      "type": "string"
+    },
+    "flow_record_id": {
+      "format": "uuid",
+      "title": "Flow Record Id",
+      "type": "string"
+    },
+    "numeric": {
+      "$ref": "#/$defs/FlowNumericFeaturesV1"
+    },
+    "originator_address": {
+      "minLength": 1,
+      "title": "Originator Address",
+      "type": "string"
+    },
+    "originator_port": {
+      "anyOf": [
+        {
+          "maximum": 65535,
+          "minimum": 0,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Originator Port"
+    },
+    "producer_version": {
+      "minLength": 1,
+      "title": "Producer Version",
+      "type": "string"
+    },
+    "protocol": {
+      "$ref": "#/$defs/Protocol"
+    },
+    "record_id": {
+      "format": "uuid",
+      "title": "Record Id",
+      "type": "string"
+    },
+    "responder_address": {
+      "minLength": 1,
+      "title": "Responder Address",
+      "type": "string"
+    },
+    "responder_port": {
+      "anyOf": [
+        {
+          "maximum": 65535,
+          "minimum": 0,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Responder Port"
+    },
+    "scenario_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Scenario Id"
+    },
+    "schema_hash": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Schema Hash",
+      "type": "string"
+    },
+    "schema_name": {
+      "const": "FlowFeaturesV1",
+      "default": "FlowFeaturesV1",
+      "title": "Schema Name",
+      "type": "string"
+    },
+    "schema_version": {
+      "const": "1.0.0",
+      "default": "1.0.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "service_port_bucket": {
+      "$ref": "#/$defs/ServicePortBucket"
+    },
+    "validity": {
+      "$ref": "#/$defs/FeatureValidityV1"
+    },
+    "window_end_at_utc": {
+      "format": "date-time",
+      "title": "Window End At Utc",
+      "type": "string"
+    },
+    "window_start_at_utc": {
+      "format": "date-time",
+      "title": "Window Start At Utc",
+      "type": "string"
+    }
+  },
+  "required": [
+    "record_id",
+    "correlation_id",
+    "created_at_utc",
+    "producer_version",
+    "flow_record_id",
+    "numeric",
+    "protocol",
+    "service_port_bucket",
+    "originator_address",
+    "originator_port",
+    "responder_address",
+    "responder_port",
+    "capture_id",
+    "window_start_at_utc",
+    "window_end_at_utc",
+    "emitted_at_utc",
+    "validity",
+    "extractor_version",
+    "extractor_config_hash",
+    "schema_hash"
+  ],
+  "title": "FlowFeaturesV1",
+  "type": "object"
+}

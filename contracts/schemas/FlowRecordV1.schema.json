@@ -1,0 +1,278 @@
+{
+  "$defs": {
+    "CaptureCompleteness": {
+      "enum": [
+        "COMPLETE",
+        "INCOMPLETE",
+        "UNKNOWN"
+      ],
+      "title": "CaptureCompleteness",
+      "type": "string"
+    },
+    "CapturePlacement": {
+      "enum": [
+        "live",
+        "replay",
+        "offline"
+      ],
+      "title": "CapturePlacement",
+      "type": "string"
+    },
+    "FlowValidityV1": {
+      "additionalProperties": false,
+      "description": "Observable capture and assembly evidence, never inferred completeness.",
+      "properties": {
+        "capture_drop_observed": {
+          "title": "Capture Drop Observed",
+          "type": "boolean"
+        },
+        "direction_inferred": {
+          "title": "Direction Inferred",
+          "type": "boolean"
+        },
+        "pcap_truncated": {
+          "title": "Pcap Truncated",
+          "type": "boolean"
+        },
+        "tcp_syn_start_observed": {
+          "title": "Tcp Syn Start Observed",
+          "type": "boolean"
+        },
+        "termination_observed": {
+          "title": "Termination Observed",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "direction_inferred",
+        "capture_drop_observed",
+        "pcap_truncated",
+        "tcp_syn_start_observed",
+        "termination_observed"
+      ],
+      "title": "FlowValidityV1",
+      "type": "object"
+    },
+    "PacketSummaryV1": {
+      "additionalProperties": false,
+      "description": "Direction-specific packet summary; counts are not model features.",
+      "properties": {
+        "byte_count": {
+          "maximum": 18446744073709551615,
+          "minimum": 0,
+          "title": "Byte Count",
+          "type": "integer"
+        },
+        "packet_count": {
+          "maximum": 18446744073709551615,
+          "minimum": 0,
+          "title": "Packet Count",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "packet_count",
+        "byte_count"
+      ],
+      "title": "PacketSummaryV1",
+      "type": "object"
+    },
+    "Protocol": {
+      "enum": [
+        "tcp",
+        "udp",
+        "icmp",
+        "other"
+      ],
+      "title": "Protocol",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Packet-to-flow truth for one immutable rolling-snapshot emission.",
+  "properties": {
+    "backward": {
+      "$ref": "#/$defs/PacketSummaryV1"
+    },
+    "capture_completeness": {
+      "$ref": "#/$defs/CaptureCompleteness"
+    },
+    "capture_id": {
+      "minLength": 1,
+      "title": "Capture Id",
+      "type": "string"
+    },
+    "capture_placement": {
+      "$ref": "#/$defs/CapturePlacement"
+    },
+    "conversation_key_id": {
+      "minLength": 1,
+      "title": "Conversation Key Id",
+      "type": "string"
+    },
+    "correlation_id": {
+      "format": "uuid",
+      "title": "Correlation Id",
+      "type": "string"
+    },
+    "created_at_utc": {
+      "format": "date-time",
+      "title": "Created At Utc",
+      "type": "string"
+    },
+    "emitted_at_utc": {
+      "format": "date-time",
+      "title": "Emitted At Utc",
+      "type": "string"
+    },
+    "first_packet_at_utc": {
+      "format": "date-time",
+      "title": "First Packet At Utc",
+      "type": "string"
+    },
+    "flow_instance_id": {
+      "minLength": 1,
+      "title": "Flow Instance Id",
+      "type": "string"
+    },
+    "flow_instance_seq": {
+      "maximum": 18446744073709551615,
+      "minimum": 1,
+      "title": "Flow Instance Seq",
+      "type": "integer"
+    },
+    "forward": {
+      "$ref": "#/$defs/PacketSummaryV1"
+    },
+    "last_packet_at_utc": {
+      "format": "date-time",
+      "title": "Last Packet At Utc",
+      "type": "string"
+    },
+    "originator_address": {
+      "minLength": 1,
+      "title": "Originator Address",
+      "type": "string"
+    },
+    "originator_port": {
+      "anyOf": [
+        {
+          "maximum": 65535,
+          "minimum": 0,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Originator Port"
+    },
+    "producer_version": {
+      "minLength": 1,
+      "title": "Producer Version",
+      "type": "string"
+    },
+    "protocol": {
+      "$ref": "#/$defs/Protocol"
+    },
+    "record_id": {
+      "format": "uuid",
+      "title": "Record Id",
+      "type": "string"
+    },
+    "responder_address": {
+      "minLength": 1,
+      "title": "Responder Address",
+      "type": "string"
+    },
+    "responder_port": {
+      "anyOf": [
+        {
+          "maximum": 65535,
+          "minimum": 0,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Responder Port"
+    },
+    "scenario_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Scenario Id"
+    },
+    "schema_name": {
+      "const": "FlowRecordV1",
+      "default": "FlowRecordV1",
+      "title": "Schema Name",
+      "type": "string"
+    },
+    "schema_version": {
+      "const": "1.0.0",
+      "default": "1.0.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "snapshot_id": {
+      "minLength": 1,
+      "title": "Snapshot Id",
+      "type": "string"
+    },
+    "validity": {
+      "$ref": "#/$defs/FlowValidityV1"
+    },
+    "window_end_at_utc": {
+      "format": "date-time",
+      "title": "Window End At Utc",
+      "type": "string"
+    },
+    "window_id": {
+      "minLength": 1,
+      "title": "Window Id",
+      "type": "string"
+    },
+    "window_start_at_utc": {
+      "format": "date-time",
+      "title": "Window Start At Utc",
+      "type": "string"
+    }
+  },
+  "required": [
+    "record_id",
+    "correlation_id",
+    "created_at_utc",
+    "producer_version",
+    "capture_id",
+    "window_id",
+    "conversation_key_id",
+    "flow_instance_seq",
+    "flow_instance_id",
+    "snapshot_id",
+    "originator_address",
+    "originator_port",
+    "responder_address",
+    "responder_port",
+    "protocol",
+    "first_packet_at_utc",
+    "last_packet_at_utc",
+    "window_start_at_utc",
+    "window_end_at_utc",
+    "emitted_at_utc",
+    "forward",
+    "backward",
+    "capture_completeness",
+    "validity",
+    "capture_placement"
+  ],
+  "title": "FlowRecordV1",
+  "type": "object"
+}

@@ -1,0 +1,44 @@
+{
+  "schema_name": "BlockFireP0CheckpointVectorV1",
+  "schema_version": "1.0.0",
+  "purpose": "Deterministic P0 contract vector only; the RFC 8032 key is a public test vector and must never be used outside this fixture.",
+  "payload": {
+    "action": "BLOCK",
+    "created_at_utc": "2026-07-27T00:00:00Z",
+    "decision_id": "decision-0001",
+    "reason_codes": [
+      "KNOWN_ATTACK_THRESHOLD",
+      "ACCESS_CONTEXT_HIGH"
+    ],
+    "schema_name": "AuditEventV1",
+    "schema_version": "1.0.0"
+  },
+  "payload_jcs": "{\"action\":\"BLOCK\",\"created_at_utc\":\"2026-07-27T00:00:00Z\",\"decision_id\":\"decision-0001\",\"reason_codes\":[\"KNOWN_ATTACK_THRESHOLD\",\"ACCESS_CONTEXT_HIGH\"],\"schema_name\":\"AuditEventV1\",\"schema_version\":\"1.0.0\"}",
+  "payload_hash": "3f1ca7047ab0c1502f7d804504298aff51caa58884b9bc1d7507ad7d23fad7c2",
+  "event_seq": 1,
+  "previous_event_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+  "event_hash": "5eef6d90f0f88a963040aba066739c78efb13eebb4af5b3fd3f91d2300404fe3",
+  "checkpoint_without_hash_or_signature": {
+    "algorithms": {
+      "canonicalization": "RFC8785",
+      "hash": "SHA-256",
+      "signature": "Ed25519"
+    },
+    "last_event_hash": "5eef6d90f0f88a963040aba066739c78efb13eebb4af5b3fd3f91d2300404fe3",
+    "last_event_seq": 1,
+    "log_id": "audit-log-0001",
+    "node_id": "node-lab-0001",
+    "previous_checkpoint_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+    "receiver_created_at_utc": "2026-07-27T00:00:01Z",
+    "schema_name": "SignedCheckpointV1",
+    "schema_version": "1.0.0",
+    "signer_key_id": "p0-test-ed25519-1"
+  },
+  "checkpoint_without_hash_or_signature_jcs": "{\"algorithms\":{\"canonicalization\":\"RFC8785\",\"hash\":\"SHA-256\",\"signature\":\"Ed25519\"},\"last_event_hash\":\"5eef6d90f0f88a963040aba066739c78efb13eebb4af5b3fd3f91d2300404fe3\",\"last_event_seq\":1,\"log_id\":\"audit-log-0001\",\"node_id\":\"node-lab-0001\",\"previous_checkpoint_hash\":\"0000000000000000000000000000000000000000000000000000000000000000\",\"receiver_created_at_utc\":\"2026-07-27T00:00:01Z\",\"schema_name\":\"SignedCheckpointV1\",\"schema_version\":\"1.0.0\",\"signer_key_id\":\"p0-test-ed25519-1\"}",
+  "checkpoint_hash": "60b29216b97cf5692a877d2b1b739b6d51e6319a75059b1eb229796bcc5df284",
+  "public_key_raw_hex": "d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a",
+  "signature_hex": "84991ab567edb93145291062fe63415416cf4e531608479a760e7ad094363594054bd9e96c6fad38f8b902dc3e75dd76bc8b56029b1660fa9355930a1a0ab304",
+  "authorized_client_fingerprint": "sha256:p0-contract-client",
+  "authorized_node_id": "node-lab-0001",
+  "authorized_log_id": "audit-log-0001"
+}
