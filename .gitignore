@@ -18,6 +18,9 @@ venv/
 # registered by hash, per docs/EVIDENCE_REGISTER.md.
 runs/
 runtime/
+# Runtime output is ignored above; the replay runtime source is not output.
+!src/blockfire/runtime/
+!src/blockfire/runtime/**/*.py
 var/
 *.log
 *.sqlite

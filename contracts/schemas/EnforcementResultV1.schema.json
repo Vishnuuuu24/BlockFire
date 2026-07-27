@@ -1,0 +1,258 @@
+{
+  "$defs": {
+    "AppliedState": {
+      "enum": [
+        "NOT_APPLIED"
+      ],
+      "title": "AppliedState",
+      "type": "string"
+    },
+    "EnforcementBackend": {
+      "enum": [
+        "NULL"
+      ],
+      "title": "EnforcementBackend",
+      "type": "string"
+    },
+    "PolicyAction": {
+      "enum": [
+        "ALLOW",
+        "BLOCK",
+        "RATE_LIMIT",
+        "QUARANTINE"
+      ],
+      "title": "PolicyAction",
+      "type": "string"
+    },
+    "RequestedState": {
+      "enum": [
+        "REQUESTED"
+      ],
+      "title": "RequestedState",
+      "type": "string"
+    },
+    "VerifiedState": {
+      "enum": [
+        "NOT_VERIFIED"
+      ],
+      "title": "VerifiedState",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Replay result; it records a requested action without applying a rule.",
+  "properties": {
+    "action_id": {
+      "format": "uuid",
+      "title": "Action Id",
+      "type": "string"
+    },
+    "applied_state": {
+      "$ref": "#/$defs/AppliedState"
+    },
+    "backend": {
+      "$ref": "#/$defs/EnforcementBackend"
+    },
+    "barrier_replied_at_utc": {
+      "anyOf": [
+        {
+          "format": "date-time",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Barrier Replied At Utc"
+    },
+    "barrier_requested_at_utc": {
+      "anyOf": [
+        {
+          "format": "date-time",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Barrier Requested At Utc"
+    },
+    "correlation_id": {
+      "format": "uuid",
+      "title": "Correlation Id",
+      "type": "string"
+    },
+    "created_at_utc": {
+      "format": "date-time",
+      "title": "Created At Utc",
+      "type": "string"
+    },
+    "decision_id": {
+      "format": "uuid",
+      "title": "Decision Id",
+      "type": "string"
+    },
+    "enforcement_point_id": {
+      "minLength": 1,
+      "title": "Enforcement Point Id",
+      "type": "string"
+    },
+    "error_code": {
+      "anyOf": [
+        {
+          "minLength": 1,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Error Code"
+    },
+    "expires_at_utc": {
+      "anyOf": [
+        {
+          "format": "date-time",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Expires At Utc"
+    },
+    "match_description": {
+      "anyOf": [
+        {
+          "minLength": 1,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Match Description"
+    },
+    "ovs_cookie": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Ovs Cookie"
+    },
+    "ovs_meter_id": {
+      "anyOf": [
+        {
+          "minimum": 0,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Ovs Meter Id"
+    },
+    "ovs_priority": {
+      "anyOf": [
+        {
+          "minimum": 0,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Ovs Priority"
+    },
+    "ovs_table": {
+      "anyOf": [
+        {
+          "minimum": 0,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Ovs Table"
+    },
+    "probe_result": {
+      "anyOf": [
+        {
+          "minLength": 1,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Probe Result"
+    },
+    "producer_version": {
+      "minLength": 1,
+      "title": "Producer Version",
+      "type": "string"
+    },
+    "record_id": {
+      "format": "uuid",
+      "title": "Record Id",
+      "type": "string"
+    },
+    "requested_action": {
+      "$ref": "#/$defs/PolicyAction"
+    },
+    "requested_state": {
+      "$ref": "#/$defs/RequestedState"
+    },
+    "revoked": {
+      "default": false,
+      "title": "Revoked",
+      "type": "boolean"
+    },
+    "schema_name": {
+      "const": "EnforcementResultV1",
+      "default": "EnforcementResultV1",
+      "title": "Schema Name",
+      "type": "string"
+    },
+    "schema_version": {
+      "const": "1.0.0",
+      "default": "1.0.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "verified_state": {
+      "$ref": "#/$defs/VerifiedState"
+    }
+  },
+  "required": [
+    "record_id",
+    "correlation_id",
+    "created_at_utc",
+    "producer_version",
+    "decision_id",
+    "action_id",
+    "requested_action",
+    "backend",
+    "enforcement_point_id",
+    "requested_state",
+    "applied_state",
+    "verified_state"
+  ],
+  "title": "EnforcementResultV1",
+  "type": "object"
+}

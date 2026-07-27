@@ -2,7 +2,7 @@
 
 BlockFire is a planned hackathon research prototype for explainable network threat evidence, policy decisions that map selected NIST SP 800-207 roles and principles, safe OVS enforcement, and tamper-evident audit verification in an isolated Mininet lab.
 
-Implementation has not started. The current repository artifacts define a three-pass-audited execution plan; P0 owner/environment acceptance is still pending. The documents are not evidence of a working firewall or measured model performance.
+P0 is accepted. P1 has a locally verified, CI-safe replay vertical slice from a golden PCAP fixture through deterministic evidence and policy, `NullEnforcer`, and a tamper-evident audit/checkpoint result. P1 is awaiting owner acceptance; it is not a trained model, live OVS enforcement path, or measured security result.
 
 Start with:
 
@@ -10,7 +10,7 @@ Start with:
 2. `docs/00_README.md`
 3. `docs/PROJECT_STATUS.md`
 4. `docs/RULES.md`
-5. `docs/phases/P0_CONTRACT_FREEZE.md`
+5. `docs/phases/P1_REPLAY_SLICE.md`
 
 ## Safety
 

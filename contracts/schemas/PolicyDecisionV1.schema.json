@@ -1,0 +1,190 @@
+{
+  "$defs": {
+    "PolicyAction": {
+      "enum": [
+        "ALLOW",
+        "BLOCK",
+        "RATE_LIMIT",
+        "QUARANTINE"
+      ],
+      "title": "PolicyAction",
+      "type": "string"
+    },
+    "PolicyKind": {
+      "enum": [
+        "DETERMINISTIC"
+      ],
+      "title": "PolicyKind",
+      "type": "string"
+    },
+    "PolicyReasonCode": {
+      "enum": [
+        "MANAGEMENT_CONTROL_SAFETY",
+        "FORBIDDEN_PATH",
+        "EVIDENCE_UNAVAILABLE",
+        "KNOWN_ATTACK_THRESHOLD",
+        "OOD_ANOMALY_THRESHOLD",
+        "ACCESS_CONTEXT_RISK",
+        "BASELINE_ALLOW"
+      ],
+      "title": "PolicyReasonCode",
+      "type": "string"
+    },
+    "PolicyRulePath": {
+      "enum": [
+        "MANAGEMENT_CONTROL_SAFETY",
+        "FORBIDDEN_PATH",
+        "EVIDENCE_UNAVAILABLE",
+        "KNOWN_ATTACK_THRESHOLD",
+        "OOD_ANOMALY_THRESHOLD",
+        "ACCESS_CONTEXT_RISK",
+        "BASELINE_ALLOW"
+      ],
+      "title": "PolicyRulePath",
+      "type": "string"
+    },
+    "PolicyScope": {
+      "enum": [
+        "FLOW"
+      ],
+      "title": "PolicyScope",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Explainable deterministic action selected from separated evidence.",
+  "properties": {
+    "access_context_verdict_id": {
+      "format": "uuid",
+      "title": "Access Context Verdict Id",
+      "type": "string"
+    },
+    "action": {
+      "$ref": "#/$defs/PolicyAction"
+    },
+    "action_probability": {
+      "default": null,
+      "title": "Action Probability",
+      "type": "null"
+    },
+    "asset_context_id": {
+      "format": "uuid",
+      "title": "Asset Context Id",
+      "type": "string"
+    },
+    "correlation_id": {
+      "format": "uuid",
+      "title": "Correlation Id",
+      "type": "string"
+    },
+    "created_at_utc": {
+      "format": "date-time",
+      "title": "Created At Utc",
+      "type": "string"
+    },
+    "decided_at_utc": {
+      "format": "date-time",
+      "title": "Decided At Utc",
+      "type": "string"
+    },
+    "decision_latency_ms": {
+      "minimum": 0.0,
+      "title": "Decision Latency Ms",
+      "type": "number"
+    },
+    "deterministic_rule_path": {
+      "$ref": "#/$defs/PolicyRulePath"
+    },
+    "fallback_active": {
+      "title": "Fallback Active",
+      "type": "boolean"
+    },
+    "flow_record_id": {
+      "format": "uuid",
+      "title": "Flow Record Id",
+      "type": "string"
+    },
+    "policy_kind": {
+      "$ref": "#/$defs/PolicyKind"
+    },
+    "policy_margin": {
+      "default": null,
+      "title": "Policy Margin",
+      "type": "null"
+    },
+    "policy_version": {
+      "minLength": 1,
+      "title": "Policy Version",
+      "type": "string"
+    },
+    "producer_version": {
+      "minLength": 1,
+      "title": "Producer Version",
+      "type": "string"
+    },
+    "reason_codes": {
+      "items": {
+        "$ref": "#/$defs/PolicyReasonCode"
+      },
+      "title": "Reason Codes",
+      "type": "array"
+    },
+    "record_id": {
+      "format": "uuid",
+      "title": "Record Id",
+      "type": "string"
+    },
+    "safety_override_active": {
+      "title": "Safety Override Active",
+      "type": "boolean"
+    },
+    "schema_name": {
+      "const": "PolicyDecisionV1",
+      "default": "PolicyDecisionV1",
+      "title": "Schema Name",
+      "type": "string"
+    },
+    "schema_version": {
+      "const": "1.0.0",
+      "default": "1.0.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "scope": {
+      "$ref": "#/$defs/PolicyScope"
+    },
+    "threat_verdict_id": {
+      "format": "uuid",
+      "title": "Threat Verdict Id",
+      "type": "string"
+    },
+    "ttl_seconds": {
+      "minimum": 0,
+      "title": "Ttl Seconds",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "record_id",
+    "correlation_id",
+    "created_at_utc",
+    "producer_version",
+    "flow_record_id",
+    "threat_verdict_id",
+    "access_context_verdict_id",
+    "asset_context_id",
+    "decided_at_utc",
+    "action",
+    "ttl_seconds",
+    "scope",
+    "policy_kind",
+    "policy_version",
+    "deterministic_rule_path",
+    "reason_codes",
+    "fallback_active",
+    "safety_override_active",
+    "decision_latency_ms"
+  ],
+  "title": "PolicyDecisionV1",
+  "type": "object"
+}

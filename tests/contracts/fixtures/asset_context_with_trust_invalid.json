@@ -1,0 +1,20 @@
+{
+  "schema_name": "AssetContextV1",
+  "schema_version": "1.0.0",
+  "record_id": "20000000-0000-4000-8000-000000000001",
+  "correlation_id": "10000000-0000-4000-8000-000000000002",
+  "created_at_utc": "2026-07-27T00:10:00Z",
+  "producer_version": "p0-contract-fixture",
+  "asset_id": "asset-scada1",
+  "service_id": "ops_management",
+  "host_id": "scada1",
+  "zone": "OPS",
+  "criticality": "CRITICAL",
+  "confidentiality_sensitivity": "HIGH",
+  "integrity_sensitivity": "CRITICAL",
+  "availability_sensitivity": "CRITICAL",
+  "allowed_subject_classes": ["operations_admin"],
+  "allowed_device_classes": ["managed_workstation"],
+  "registry_version": "seeded-asset-registry-v1",
+  "access_context_risk": 0.01
+}

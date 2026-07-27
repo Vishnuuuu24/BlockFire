@@ -1,0 +1,22 @@
+{
+  "schema_name": "AccessContextVerdictV1",
+  "schema_version": "1.0.0",
+  "record_id": "10000000-0000-4000-8000-000000000001",
+  "correlation_id": "10000000-0000-4000-8000-000000000002",
+  "created_at_utc": "2026-07-27T00:10:00Z",
+  "producer_version": "p0-contract-fixture",
+  "evaluated_at_utc": "2026-07-27T00:10:00Z",
+  "identity": {"evidence_state": "UNKNOWN", "source_version": "seeded-subject-session-registry-v1"},
+  "device": {"evidence_state": "UNKNOWN", "source_version": "seeded-device-posture-registry-v1"},
+  "behavior": {"evidence_state": "UNAVAILABLE"},
+  "network": {"source_zone": "EXT", "destination_zone": null, "network_context_risk": 0.9, "risk_level": "HIGH", "policy_match": null, "source_version": "reference-topology-v1", "observed_at_utc": "2026-07-27T00:09:59Z", "fresh_until_utc": "2026-07-27T00:10:59Z"},
+  "access_context_risk": 0.93,
+  "access_context_risk_level": "HIGH",
+  "normalized_input_version": "p0-normalized-inputs-v1",
+  "context_policy_version": "p0-seeded-context-policy-v1",
+  "source_versions": ["seeded-subject-session-registry-v1", "seeded-device-posture-registry-v1", "reference-topology-v1"],
+  "signal_precedence": ["identity", "device", "behavior", "network"],
+  "reason_codes": ["IDENTITY_UNKNOWN", "DEVICE_UNKNOWN", "BEHAVIOR_UNAVAILABLE", "DESTINATION_ZONE_UNKNOWN"],
+  "evaluation_latency_ms": 2.5,
+  "criticality": "CRITICAL"
+}

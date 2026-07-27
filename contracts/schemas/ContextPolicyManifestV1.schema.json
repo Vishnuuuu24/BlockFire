@@ -1,0 +1,118 @@
+{
+  "$defs": {
+    "AccessContextReasonCode": {
+      "enum": [
+        "IDENTITY_UNKNOWN",
+        "AUTH_STALE",
+        "DEVICE_UNKNOWN",
+        "POSTURE_FAIL",
+        "BEHAVIOR_UNAVAILABLE",
+        "BEHAVIOR_DEVIATION",
+        "SOURCE_ZONE_UNKNOWN",
+        "DESTINATION_ZONE_UNKNOWN",
+        "CROSS_ZONE_ACCESS",
+        "NETWORK_POLICY_MISMATCH"
+      ],
+      "title": "AccessContextReasonCode",
+      "type": "string"
+    },
+    "ContextSignal": {
+      "enum": [
+        "identity",
+        "device",
+        "behavior",
+        "network"
+      ],
+      "title": "ContextSignal",
+      "type": "string"
+    },
+    "FreshnessPolicyV1": {
+      "additionalProperties": false,
+      "description": "Named freshness durations; their values are configuration, not risk scores.",
+      "properties": {
+        "behavior_max_age_s": {
+          "minimum": 1,
+          "title": "Behavior Max Age S",
+          "type": "integer"
+        },
+        "device_max_age_s": {
+          "minimum": 1,
+          "title": "Device Max Age S",
+          "type": "integer"
+        },
+        "identity_max_age_s": {
+          "minimum": 1,
+          "title": "Identity Max Age S",
+          "type": "integer"
+        },
+        "network_max_age_s": {
+          "minimum": 1,
+          "title": "Network Max Age S",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "identity_max_age_s",
+        "device_max_age_s",
+        "behavior_max_age_s",
+        "network_max_age_s"
+      ],
+      "title": "FreshnessPolicyV1",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "P0 fixture-level contract for context freshness and diagnostic ordering.",
+  "properties": {
+    "context_policy_version": {
+      "minLength": 1,
+      "title": "Context Policy Version",
+      "type": "string"
+    },
+    "freshness": {
+      "$ref": "#/$defs/FreshnessPolicyV1"
+    },
+    "manifest_name": {
+      "const": "ContextPolicyManifestV1",
+      "default": "ContextPolicyManifestV1",
+      "title": "Manifest Name",
+      "type": "string"
+    },
+    "manifest_version": {
+      "const": "1.0.0",
+      "default": "1.0.0",
+      "title": "Manifest Version",
+      "type": "string"
+    },
+    "reason_code_precedence": {
+      "items": {
+        "$ref": "#/$defs/AccessContextReasonCode"
+      },
+      "title": "Reason Code Precedence",
+      "type": "array"
+    },
+    "signal_precedence": {
+      "items": {
+        "$ref": "#/$defs/ContextSignal"
+      },
+      "title": "Signal Precedence",
+      "type": "array"
+    },
+    "simulated_sources": {
+      "items": {
+        "$ref": "#/$defs/ContextSignal"
+      },
+      "title": "Simulated Sources",
+      "type": "array"
+    }
+  },
+  "required": [
+    "context_policy_version",
+    "freshness",
+    "signal_precedence",
+    "reason_code_precedence",
+    "simulated_sources"
+  ],
+  "title": "ContextPolicyManifestV1",
+  "type": "object"
+}

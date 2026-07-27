@@ -8,9 +8,9 @@ The original `history/BlockFire_50pct_Implementation_Plan.md` is preserved as a 
 
 ## Current truth
 
-- Code implementation has not started.
-- The repository currently contains planning artifacts only.
-- The corrected baseline is awaiting owner approval at the P0 gate.
+- P0 is accepted and P1 has verified replay-only implementation evidence; P1 owner acceptance remains pending.
+- The repository contains a CI-safe runtime for golden-PCAP replay, deterministic stubs, `NullEnforcer`, and audit/checkpoint verification.
+- No trained model, live API/dashboard, or live OVS enforcement implementation exists yet.
 - Official SIH 2026 provenance remains unverified, but this does not block internal implementation; it blocks only public branding and final-submission claims.
 
 ## Authority order

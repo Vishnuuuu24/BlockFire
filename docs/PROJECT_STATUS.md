@@ -1,9 +1,9 @@
 # Project Status
 
-**Snapshot date:** 2026-07-26  
-**Overall state:** `IN PROGRESS` — P0 execution and environment validation  
-**Active phase:** P0 — Contract and Evidence Freeze  
-**Code state:** P0 verification harness exists; no product runtime, model, API, or enforcement implementation exists.
+**Snapshot date:** 2026-07-27
+**Overall state:** `VERIFIED` — P1 deterministic replay vertical slice; owner acceptance pending
+**Active phase:** P1 — Replay Vertical Slice
+**Code state:** CI-safe golden-PCAP replay runtime, deterministic stub evidence/policy, `NullEnforcer`, canonical audit chain, and checkpoint receiver are verified locally. No trained model, API/dashboard, or live OVS enforcement implementation exists.
 **Repository state:** Existing local Git checkout on `main` tracks `origin/main`; P0 bootstrap is uncommitted and under review (EV-P0-GIT).
 
 ## Confirmed
@@ -16,11 +16,15 @@
 - The planning system is designed for dynamic contributor counts.
 - The owner accepted ADR-001 through ADR-009 on 2026-07-27; acceptance does not replace unexecuted P0 evidence.
 
-## Active P0 gates
+## P0 acceptance
 
-| ID | Question | Why it matters |
-|---|---|---|
-| B-005 | Can the accepted checkpoint design pass T-P0-003 with its fixed vector and authenticated receiver contract? | Fixed-vector/profile checks pass locally; owner review of the P0 contract remains pending. |
+P0 was accepted on 2026-07-27 after the owner-directed completion request, contract-suite verification, host-only Mininet/OVS smoke, and T-P0-002 raw-barrier lifecycle evidence. P1 remains subject to its own entry gate.
+
+## P1 verification
+
+- `make p1-test` passed 48 tests: flow/window/30-feature golden math, strict runtime-contract fixtures/schema exports, deterministic threat/context/policy paths, bounded-queue failure, null enforcement, audit mutation/truncation/reorder/signature cases, and existing P0 contracts.
+- `tools/replay_golden.py` produced `P1-REPLAY-20260727T070959Z`: five schema-valid flow/feature/evidence/decision/enforcement records, 30 audit events, a valid Ed25519 checkpoint, and `BROKEN_AT_N` at sequence 1 for a modified disposable audit copy. The authoritative audit was not mutated.
+- The checkpoint receiver run is a local CI test receiver, not evidence of a deployed separate host receiver. The Linux VM has not been used for P1 replay validation because its SSH host key is not yet trusted by this Mac.
 
 ## Monitored, non-blocking inputs
 
@@ -34,19 +38,17 @@
 
 - [x] Owner approves PRD and corrected project claim boundaries.
 - [x] ADR-001 through ADR-009 accepted.
-- [ ] Data schemas and split policy accepted.
-- [ ] Safety/threat model accepted.
-- [ ] Accepted checkpoint design passes T-P0-003: authenticated host-side Ed25519 receiver; implementation remains P1 work.
+- [x] Data schemas and split policy accepted.
+- [x] Safety/threat model accepted.
+- [x] P0 fixed-vector and receiver-contract profile passes T-P0-003; host receiver implementation remains P1 work.
 - [x] Reference compute environment confirmed by a successful smoke test (`EV-P0-ENV`; T-P0-001).
-- [ ] Requirements, traceability, phase plan, and work ledger have no unresolved P0 contradiction.
+- [x] Requirements, traceability, phase plan, and work ledger have no unresolved P0 contradiction.
 
 ## Next executable work
 
-1. Review the P0-W04/W07/W10/W11 contract artifacts and evidence for acceptance.
-2. Add P0-W05 context fixtures and P0-W06 enforcement/safety contract evidence.
-3. Implement and run the scoped direct-OVS control smoke in the selected Linux environment.
-4. Begin P1 only after the P0 gate is accepted.
+1. Owner reviews and accepts or returns P1 evidence under `docs/evidence/P1-REPLAY-20260727/`.
+2. Begin P2 only after P1 is accepted; its live enforcement evidence is distinct from P1 replay evidence.
 
 ## Evidence boundary
 
-This status records a research-audited plan, not a working firewall, trained model, validated dataset, deployed API, or accepted SIH submission.
+This status records a verified replay slice, not a working firewall, trained model, validated dataset, deployed API, live-enforcement result, or accepted SIH submission.

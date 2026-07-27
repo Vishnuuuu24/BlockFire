@@ -1,6 +1,6 @@
 PYTHON ?= $(shell test -x .venv/bin/python && printf '.venv/bin/python' || printf 'python3')
 
-.PHONY: contract-env contract-schema-export docs-check contract-test context-contract-test checkpoint-contract-test scenario-contract-test p0-control-smoke
+.PHONY: contract-env contract-schema-export docs-check contract-test context-contract-test checkpoint-contract-test scenario-contract-test p0-control-smoke p1-test
 
 contract-env:
 	python3 -m venv .venv
@@ -27,3 +27,6 @@ scenario-contract-test:
 
 p0-control-smoke:
 	$(PYTHON) tools/p0_control_smoke.py
+
+p1-test:
+	$(PYTHON) tools/run_p1_tests.py --label "P1 replay verification"

@@ -1,6 +1,6 @@
 # P0 — Contract and Evidence Freeze
 
-**State:** IN PROGRESS
+**State:** ACCEPTED
 
 ## Objective
 

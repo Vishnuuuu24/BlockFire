@@ -1,0 +1,281 @@
+{
+  "$defs": {
+    "RiskScoreKind": {
+      "enum": [
+        "DETERMINISTIC_EVIDENCE"
+      ],
+      "title": "RiskScoreKind",
+      "type": "string"
+    },
+    "ThreatClass": {
+      "enum": [
+        "BENIGN",
+        "SYN_FLOOD",
+        "UNKNOWN"
+      ],
+      "title": "ThreatClass",
+      "type": "string"
+    },
+    "ThreatEvidenceState": {
+      "enum": [
+        "OBSERVED",
+        "UNAVAILABLE"
+      ],
+      "title": "ThreatEvidenceState",
+      "type": "string"
+    },
+    "ThreatReasonCode": {
+      "enum": [
+        "STUB_BASELINE_BENIGN",
+        "STUB_SYN_FLOOD_PATTERN",
+        "STUB_OOD_PATTERN",
+        "EVIDENCE_UNAVAILABLE"
+      ],
+      "title": "ThreatReasonCode",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Versioned traffic-only evidence for a single feature record.",
+  "properties": {
+    "anomaly_percentile": {
+      "anyOf": [
+        {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Anomaly Percentile"
+    },
+    "anomaly_score": {
+      "anyOf": [
+        {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Anomaly Score"
+    },
+    "calibration_version": {
+      "anyOf": [
+        {
+          "minLength": 1,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Calibration Version"
+    },
+    "correlation_id": {
+      "format": "uuid",
+      "title": "Correlation Id",
+      "type": "string"
+    },
+    "created_at_utc": {
+      "format": "date-time",
+      "title": "Created At Utc",
+      "type": "string"
+    },
+    "data_manifest_version": {
+      "anyOf": [
+        {
+          "minLength": 1,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Data Manifest Version"
+    },
+    "evaluation_latency_ms": {
+      "minimum": 0.0,
+      "title": "Evaluation Latency Ms",
+      "type": "number"
+    },
+    "evidence_state": {
+      "$ref": "#/$defs/ThreatEvidenceState"
+    },
+    "flow_features_id": {
+      "format": "uuid",
+      "title": "Flow Features Id",
+      "type": "string"
+    },
+    "known_attack_probability": {
+      "anyOf": [
+        {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Known Attack Probability"
+    },
+    "known_class_probabilities": {
+      "anyOf": [
+        {
+          "additionalProperties": {
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "type": "number"
+          },
+          "propertyNames": {
+            "$ref": "#/$defs/ThreatClass"
+          },
+          "type": "object"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Known Class Probabilities"
+    },
+    "model_version": {
+      "anyOf": [
+        {
+          "minLength": 1,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Model Version"
+    },
+    "ood_flag": {
+      "anyOf": [
+        {
+          "type": "boolean"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Ood Flag"
+    },
+    "predicted_class": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/ThreatClass"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "producer_version": {
+      "minLength": 1,
+      "title": "Producer Version",
+      "type": "string"
+    },
+    "reason_codes": {
+      "items": {
+        "$ref": "#/$defs/ThreatReasonCode"
+      },
+      "title": "Reason Codes",
+      "type": "array"
+    },
+    "record_id": {
+      "format": "uuid",
+      "title": "Record Id",
+      "type": "string"
+    },
+    "risk_score": {
+      "anyOf": [
+        {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Risk Score"
+    },
+    "risk_score_kind": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/RiskScoreKind"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "schema_name": {
+      "const": "ThreatVerdictV1",
+      "default": "ThreatVerdictV1",
+      "title": "Schema Name",
+      "type": "string"
+    },
+    "schema_version": {
+      "const": "1.0.0",
+      "default": "1.0.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "threshold_version": {
+      "anyOf": [
+        {
+          "minLength": 1,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Threshold Version"
+    },
+    "transform_version": {
+      "anyOf": [
+        {
+          "minLength": 1,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Transform Version"
+    }
+  },
+  "required": [
+    "record_id",
+    "correlation_id",
+    "created_at_utc",
+    "producer_version",
+    "flow_features_id",
+    "evidence_state",
+    "reason_codes",
+    "evaluation_latency_ms"
+  ],
+  "title": "ThreatVerdictV1",
+  "type": "object"
+}

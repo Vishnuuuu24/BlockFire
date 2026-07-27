@@ -1,0 +1,58 @@
+{
+  "schema_name": "AccessContextVerdictV1",
+  "schema_version": "1.0.0",
+  "record_id": "10000000-0000-4000-8000-000000000001",
+  "correlation_id": "10000000-0000-4000-8000-000000000002",
+  "created_at_utc": "2026-07-27T00:10:00Z",
+  "producer_version": "p0-contract-fixture",
+  "evaluated_at_utc": "2026-07-27T00:10:00Z",
+  "identity": {
+    "evidence_state": "OBSERVED",
+    "subject_id": "subject-wks1-admin",
+    "subject_class": "operations_admin",
+    "confidence": 0.95,
+    "observed_at_utc": "2026-07-27T00:09:00Z",
+    "fresh_until_utc": "2026-07-27T00:14:00Z",
+    "source_version": "seeded-subject-session-registry-v1"
+  },
+  "device": {
+    "evidence_state": "OBSERVED",
+    "device_id": "device-wks1",
+    "device_class": "managed_workstation",
+    "posture": "HEALTHY",
+    "confidence": 0.91,
+    "observed_at_utc": "2026-07-27T00:08:00Z",
+    "fresh_until_utc": "2026-07-27T00:23:00Z",
+    "source_version": "seeded-device-posture-registry-v1"
+  },
+  "behavior": {
+    "evidence_state": "OBSERVED",
+    "deviation": 0.12,
+    "baseline_version": "seeded-behavior-baseline-v1",
+    "observed_at_utc": "2026-07-27T00:09:30Z",
+    "fresh_until_utc": "2026-07-27T00:14:30Z"
+  },
+  "network": {
+    "source_zone": "CORP",
+    "destination_zone": "OPS",
+    "network_context_risk": 0.44,
+    "risk_level": "ELEVATED",
+    "policy_match": true,
+    "source_version": "reference-topology-v1",
+    "observed_at_utc": "2026-07-27T00:09:59Z",
+    "fresh_until_utc": "2026-07-27T00:10:59Z"
+  },
+  "access_context_risk": 0.41,
+  "access_context_risk_level": "ELEVATED",
+  "normalized_input_version": "p0-normalized-inputs-v1",
+  "context_policy_version": "p0-seeded-context-policy-v1",
+  "source_versions": [
+    "seeded-subject-session-registry-v1",
+    "seeded-device-posture-registry-v1",
+    "seeded-behavior-baseline-v1",
+    "reference-topology-v1"
+  ],
+  "signal_precedence": ["identity", "device", "behavior", "network"],
+  "reason_codes": ["CROSS_ZONE_ACCESS"],
+  "evaluation_latency_ms": 2.5
+}

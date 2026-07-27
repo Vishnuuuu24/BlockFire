@@ -2,6 +2,8 @@
 
 **Entry:** P0 accepted
 
+**Implementation state:** `VERIFIED` on 2026-07-27; owner acceptance pending. Evidence is registered as `EV-P1-E2E` and must not be conflated with P2 live enforcement.
+
 ## Objective
 
 Prove the entire logical pipeline without privileged networking or trained models.
@@ -20,3 +22,5 @@ Prove the entire logical pipeline without privileged networking or trained model
 ## Exit scenario
 
 One command processes a golden PCAP and produces schema-valid flows, explainable decisions, null enforcement results, an intact audit result, and exact failure on modified evidence. CI runs it without Mininet or external datasets.
+
+**Verified command:** `make p1-test && .venv/bin/python tools/replay_golden.py --run-id P1-REPLAY-20260727T070959Z`. The sealed bundle records five flow snapshots, 30 audit events, a valid checkpoint, a source-input manifest, and a disposable-copy tamper failure at sequence 1. The local receiver test is not a deployed host-receiver claim.

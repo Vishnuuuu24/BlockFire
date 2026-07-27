@@ -1,0 +1,130 @@
+{
+  "$defs": {
+    "Criticality": {
+      "enum": [
+        "LOW",
+        "MODERATE",
+        "HIGH",
+        "CRITICAL"
+      ],
+      "title": "Criticality",
+      "type": "string"
+    },
+    "Zone": {
+      "enum": [
+        "DMZ",
+        "CORP",
+        "OPS",
+        "EXT"
+      ],
+      "title": "Zone",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Resource impact and authorization classes, deliberately separate from trust.",
+  "properties": {
+    "allowed_device_classes": {
+      "items": {
+        "minLength": 1,
+        "type": "string"
+      },
+      "title": "Allowed Device Classes",
+      "type": "array"
+    },
+    "allowed_subject_classes": {
+      "items": {
+        "minLength": 1,
+        "type": "string"
+      },
+      "title": "Allowed Subject Classes",
+      "type": "array"
+    },
+    "asset_id": {
+      "minLength": 1,
+      "title": "Asset Id",
+      "type": "string"
+    },
+    "availability_sensitivity": {
+      "$ref": "#/$defs/Criticality"
+    },
+    "confidentiality_sensitivity": {
+      "$ref": "#/$defs/Criticality"
+    },
+    "correlation_id": {
+      "format": "uuid",
+      "title": "Correlation Id",
+      "type": "string"
+    },
+    "created_at_utc": {
+      "format": "date-time",
+      "title": "Created At Utc",
+      "type": "string"
+    },
+    "criticality": {
+      "$ref": "#/$defs/Criticality"
+    },
+    "host_id": {
+      "minLength": 1,
+      "title": "Host Id",
+      "type": "string"
+    },
+    "integrity_sensitivity": {
+      "$ref": "#/$defs/Criticality"
+    },
+    "producer_version": {
+      "minLength": 1,
+      "title": "Producer Version",
+      "type": "string"
+    },
+    "record_id": {
+      "format": "uuid",
+      "title": "Record Id",
+      "type": "string"
+    },
+    "registry_version": {
+      "minLength": 1,
+      "title": "Registry Version",
+      "type": "string"
+    },
+    "schema_name": {
+      "const": "AssetContextV1",
+      "default": "AssetContextV1",
+      "title": "Schema Name",
+      "type": "string"
+    },
+    "schema_version": {
+      "const": "1.0.0",
+      "default": "1.0.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "service_id": {
+      "minLength": 1,
+      "title": "Service Id",
+      "type": "string"
+    },
+    "zone": {
+      "$ref": "#/$defs/Zone"
+    }
+  },
+  "required": [
+    "record_id",
+    "correlation_id",
+    "created_at_utc",
+    "producer_version",
+    "asset_id",
+    "service_id",
+    "host_id",
+    "zone",
+    "criticality",
+    "confidentiality_sensitivity",
+    "integrity_sensitivity",
+    "availability_sensitivity",
+    "allowed_subject_classes",
+    "allowed_device_classes",
+    "registry_version"
+  ],
+  "title": "AssetContextV1",
+  "type": "object"
+}

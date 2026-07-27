@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Dependency-free P0 planning checks; intentionally excludes docs/history."""
+"""Dependency-free documentation checks; intentionally excludes docs/history."""
 
 from __future__ import annotations
 
@@ -93,8 +93,8 @@ def main() -> int:
         return 1
     print("docs-check: PASSED")
     print("T-PLAN-001: requirement-to-test/evidence mappings are structurally complete.")
-    print("T-PLAN-002: local links and P0 authority declarations are structurally consistent.")
-    print("Scope excludes docs/history/**; semantic owner review remains required.")
+    print("Structural documentation checks passed; semantic contradiction/duplicate-authority review is still required for T-PLAN-002.")
+    print("Scope excludes docs/history/**.")
     return 0
 
 

@@ -1,0 +1,25 @@
+{
+  "manifest_name": "ContextPolicyManifestV1",
+  "manifest_version": "1.0.0",
+  "context_policy_version": "p0-seeded-context-policy-v1",
+  "freshness": {
+    "identity_max_age_s": 300,
+    "device_max_age_s": 900,
+    "behavior_max_age_s": 300,
+    "network_max_age_s": 60
+  },
+  "signal_precedence": ["identity", "device", "behavior", "network"],
+  "reason_code_precedence": [
+    "IDENTITY_UNKNOWN",
+    "AUTH_STALE",
+    "DEVICE_UNKNOWN",
+    "POSTURE_FAIL",
+    "BEHAVIOR_UNAVAILABLE",
+    "BEHAVIOR_DEVIATION",
+    "SOURCE_ZONE_UNKNOWN",
+    "DESTINATION_ZONE_UNKNOWN",
+    "CROSS_ZONE_ACCESS",
+    "NETWORK_POLICY_MISMATCH"
+  ],
+  "simulated_sources": ["identity", "device"]
+}
