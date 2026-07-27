@@ -1,6 +1,6 @@
 # ADR-004 — Policy-Learning Method Gate
 
-**Status:** PROPOSED  
+**Status:** ACCEPTED  
 **Decision class:** D2
 **Sources:** SRC-POL-001, SRC-POL-002, SRC-POL-003
 

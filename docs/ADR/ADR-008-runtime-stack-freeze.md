@@ -1,6 +1,6 @@
 # ADR-008 — Runtime and Stack Freeze
 
-**Status:** PROPOSED  
+**Status:** ACCEPTED  
 **Decision class:** D2
 **Sources:** SRC-NET-001, SRC-NET-002, SRC-NET-003, SRC-NET-004, SRC-NET-013, SRC-NET-014, SRC-NET-015
 

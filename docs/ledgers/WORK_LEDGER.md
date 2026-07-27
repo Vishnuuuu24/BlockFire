@@ -6,8 +6,8 @@ Only the active phase is expanded here. Future phase bullets are promoted to ful
 
 | Work ID | Requirements/contracts | Owner | Assignee/reviewer | Dependencies/blocker | Exact acceptance | State | Evidence |
 |---|---|---|---|---|---|---|---|
-| P0-W01 | PRD, B-001 | Governance | — / owner | B-001 | Official/current statement recorded or conservative reuse wording explicitly accepted | BLOCKED | EV-P0-CONTRACT |
-| P0-W02 | NFR-009, ADR-001, claims | Product/claims | — / owner | P0-W01 helpful | PRD and permitted/prohibited claims approved | IN PROGRESS | EV-P0-CONTRACT |
+| P0-W01 | PRD, B-001 | Governance | — / owner | B-001 non-blocking for internal implementation | Official/current statement recorded or conservative reuse wording explicitly accepted | NOT STARTED | EV-P0-CONTRACT |
+| P0-W02 | NFR-009, ADR-001, claims | Product/claims | owner / — | P0-W01 helpful | PRD and permitted/prohibited claims approved | ACCEPTED | EV-P0-CONTRACT |
 | P0-W03 | NFR-006, NFR-012, requirements/traceability | Architecture | — / owner | P0-W02 | T-PLAN-001 and T-PLAN-002 pass | IN PROGRESS | EV-P0-CONTRACT |
 | P0-W04 | FR-005, ADR-002, ADR-003, data/schemas | Data | — / reviewer | P0-W10 and P0-W11 | T-CONTRACT-002 plus field-level semantic review | IN PROGRESS | EV-P0-CONTRACT |
 | P0-W05 | FR-009, ADR-005 | Policy/security | — / reviewer | P0-W10 and P0-W11 | T-CONTRACT-003 and seeded golden cases specified | IN PROGRESS | EV-P0-CONTRACT |
@@ -21,5 +21,7 @@ Only the active phase is expanded here. Future phase bullets are promoted to ful
 ## Transition format
 
 Add a dated note below when an item changes:
+
+`2026-07-27T09:21:59+0530 | P0-W02 | IN PROGRESS -> ACCEPTED | owner | ADR-001..009 | Owner accepted the planning baseline; execution evidence remains pending.`
 
 `YYYY-MM-DDTHH:MM:SSZ | WORK-ID | old -> new | actor | evidence/blocker | note`

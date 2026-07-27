@@ -1,6 +1,6 @@
 # ADR-009 — Safe Control API and Demo Mutation
 
-**Status:** PROPOSED  
+**Status:** ACCEPTED  
 **Decision class:** D2
 **Sources:** SRC-API-001, SRC-API-002, SRC-API-003, SRC-API-004, SRC-API-005
 

@@ -2,19 +2,19 @@
 
 ## Accepted planning baseline
 
-These ADRs are `PROPOSED` until the owner accepts the P0 gate. Implementation must not silently convert them to accepted decisions.
+The owner accepted this planning baseline on 2026-07-27. Implementation must not silently alter an accepted decision.
 
 | ADR | Decision | Status |
 |---|---|---|
-| ADR-001 | Product and claim boundary | PROPOSED |
-| ADR-002 | Flow direction, windows, and latency | PROPOSED |
-| ADR-003 | Feature and dataset contract | PROPOSED |
-| ADR-004 | Policy-learning method gate | PROPOSED |
-| ADR-005 | Zero Trust evidence and asset-risk separation | PROPOSED |
-| ADR-006 | OVS/OpenFlow enforcement point | PROPOSED |
-| ADR-007 | Tamper-evident audit and external checkpoints | PROPOSED |
-| ADR-008 | Runtime and stack freeze process | PROPOSED |
-| ADR-009 | Safe control API and demo mutation | PROPOSED |
+| ADR-001 | Product and claim boundary | ACCEPTED |
+| ADR-002 | Flow direction, windows, and latency | ACCEPTED |
+| ADR-003 | Feature and dataset contract | ACCEPTED |
+| ADR-004 | Policy-learning method gate | ACCEPTED |
+| ADR-005 | Zero Trust evidence and asset-risk separation | ACCEPTED |
+| ADR-006 | OVS/OpenFlow enforcement point | ACCEPTED |
+| ADR-007 | Tamper-evident audit and external checkpoints | ACCEPTED |
+| ADR-008 | Runtime and stack freeze process | ACCEPTED |
+| ADR-009 | Safe control API and demo mutation | ACCEPTED |
 
 ## Open decisions
 

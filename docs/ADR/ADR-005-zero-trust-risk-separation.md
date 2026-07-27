@@ -1,6 +1,6 @@
 # ADR-005 — Zero Trust Evidence and Asset-Risk Separation
 
-**Status:** PROPOSED  
+**Status:** ACCEPTED  
 **Decision class:** D2
 **Sources:** SRC-ZT-001, SRC-ZT-002, SRC-ZT-003, SRC-ZT-004
 

@@ -1,6 +1,6 @@
 # ADR-007 — Tamper-Evident Audit and External Checkpoints
 
-**Status:** PROPOSED  
+**Status:** ACCEPTED  
 **Decision class:** D2
 **Sources:** SRC-AUD-001, SRC-AUD-002, SRC-AUD-003, SRC-AUD-010
 

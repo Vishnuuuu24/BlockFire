@@ -11,7 +11,7 @@ The original `history/BlockFire_50pct_Implementation_Plan.md` is preserved as a 
 - Code implementation has not started.
 - The repository currently contains planning artifacts only.
 - The corrected baseline is awaiting owner approval at the P0 gate.
-- `SIH25160` is publicly associated with SIH 2025. The repository path says SIH26, but an official SIH 2026 problem statement has not yet been verified. See `PROJECT_STATUS.md`.
+- Official SIH 2026 provenance remains unverified, but this does not block internal implementation; it blocks only public branding and final-submission claims.
 
 ## Authority order
 

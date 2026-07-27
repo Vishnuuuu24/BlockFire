@@ -1,6 +1,6 @@
 # ADR-006 — OVS/OpenFlow Enforcement Point
 
-**Status:** PROPOSED  
+**Status:** ACCEPTED  
 **Decision class:** D2
 **Sources:** SRC-NET-007, SRC-NET-008, SRC-NET-009, SRC-NET-010
 

@@ -1,6 +1,6 @@
 # ADR-003 — Feature and Dataset Contract
 
-**Status:** PROPOSED  
+**Status:** ACCEPTED  
 **Decision class:** D2
 **Sources:** SRC-DATA-001, SRC-DATA-002, SRC-DATA-003, SRC-DATA-004, SRC-DATA-005, SRC-DATA-006, SRC-DATA-007, SRC-DATA-008
 

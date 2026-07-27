@@ -49,11 +49,11 @@ Commands marked `make ...` do not exist at the planning snapshot. P0-W10 creates
 | Work | Prerequisite | Command/procedure | Pass assertion | Fail/rollback | Evidence |
 |---|---|---|---|---|---|
 | P0-W01 | Organizer/team records | Save exact official statement URL/export and manually compare year, PS ID, owner, expected outcomes, required tech/data | Fields recorded or conservative reuse wording accepted | Do not claim SIH 2026 assignment | EV-P0-CONTRACT |
-| P0-W02 | P0-W01 helpful | Review `PRD.md`, ADR-001, and every claims-ledger row; owner records explicit accept/reject transitions | Scope, demo narrative, and every permitted/prohibited claim agree | Keep ADR-001 proposed and public claims blocked | EV-P0-CONTRACT |
+| P0-W02 | P0-W01 helpful | Review `PRD.md`, ADR-001, and every claims-ledger row; owner records explicit accept/reject transitions | Scope, demo narrative, and every permitted/prohibited claim agree | Reopen as an ADR/claim change proposal before any public wording changes | EV-P0-CONTRACT |
 | P0-W03 | Draft suite | Run Markdown-link, requirement-ID, test-ID, evidence-ID, duplicate-authority, and contradiction checks excluding `docs/history/**` | T-PLAN-001 and T-PLAN-002 pass with zero P0 finding | Keep P0 open and log finding | EV-P0-CONTRACT |
 | P0-W04 | P0-W10 and P0-W11 | Create contract-only Pydantic schemas plus valid/invalid golden fixtures; run `make contract-test` | Exact names/types/units/nullability/hash semantics pass | Reject schema change; no feature work | EV-P0-CONTRACT |
-| P0-W05 | P0-W10 and P0-W11 | Create seeded identity/device/resource contract fixtures; run `make context-contract-test` | Context risk, freshness, missing evidence, asset criticality, precedence, and reason codes remain separable | Keep ADR-005 proposed; do not implement policy scoring | EV-P0-CONTRACT |
-| P0-W06 | P0-W08 and P0-W09 | Review the frozen bridge/table/priority/cookie/object namespaces, then execute T-P0-002 and the no-egress preflight | Only project-owned objects change; management, ARP, baseline, and foreign objects survive | Abort scenarios, invoke scoped kill switch, keep ADR-006 and ADR-009 proposed | EV-P0-CONTRACT, EV-P0-CTRL |
+| P0-W05 | P0-W10 and P0-W11 | Create seeded identity/device/resource contract fixtures; run `make context-contract-test` | Context risk, freshness, missing evidence, asset criticality, precedence, and reason codes remain separable | Keep contract execution blocked and raise an ADR change proposal before altering policy scoring | EV-P0-CONTRACT |
+| P0-W06 | P0-W08 and P0-W09 | Review the frozen bridge/table/priority/cookie/object namespaces, then execute T-P0-002 and the no-egress preflight | Only project-owned objects change; management, ARP, baseline, and foreign objects survive | Abort scenarios, invoke scoped kill switch, and raise an ADR change proposal before altering enforcement/API safety | EV-P0-CONTRACT, EV-P0-CTRL |
 | P0-W07 | P0-W10 and draft cryptographic profile | Publish and independently recompute the fixed JCS/hash/signature vector; review host-receiver auth/key/trust boundary | T-P0-003 passes: bytes, hashes, signature, rollback rejection, authorization, and verifier states match ADR-007 | Reject vector/profile; do not build an anchoring adapter | EV-P0-CONTRACT |
 | P0-W08 | Dedicated Linux VM | `lsb_release -ds`; `uname -r`; `python3 --version`; `mn --version`; `ovs-vsctl --version`; `sudo mn --switch ovsbr --test pingall` | Versions recorded and pingall passes | Stop VM lab; `sudo mn -c` only in the dedicated VM; record failure | EV-P0-ENV |
 | P0-W09 | P0-W08 and P0-W10 | `make p0-control-smoke` runs baseline connectivity, exact cookie add/delete, barrier, meter, TTL/rollback, and 100 cleanup cycles | Zero stale owned objects and foreign snapshot unchanged | Run project cleanup/restore; promote a controller only for a recorded unmet reactive requirement, or keep blocked | EV-P0-CTRL |
@@ -103,7 +103,7 @@ No arbitrary target, public address, weaponized exploit, `shell=True`, or uncapp
 
 ## Exit gate
 
-- All P0-blocking questions resolved.
+- All implementation-blocking P0 questions resolved; SIH provenance may remain pending because it blocks branding/submission claims only.
 - ADR-001 through ADR-009 accepted or explicitly replaced.
 - Schema, requirements, safety, compute, and source documents agree.
 - Reference environment proves Mininet/OVS handshake and project-owned flow/meter/group/mirror/port add/delete/cleanup.

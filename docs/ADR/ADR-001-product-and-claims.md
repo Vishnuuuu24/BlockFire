@@ -1,6 +1,6 @@
 # ADR-001 — Product and Claim Boundary
 
-**Status:** PROPOSED  
+**Status:** ACCEPTED  
 **Decision class:** D2
 **Sources:** SRC-ZT-001, SRC-ZT-003, SRC-DATA-009, SRC-DATA-010
 

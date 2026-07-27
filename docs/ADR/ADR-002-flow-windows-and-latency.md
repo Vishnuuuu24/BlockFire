@@ -1,6 +1,6 @@
 # ADR-002 — Flow Direction, Windows, and Latency
 
-**Status:** PROPOSED  
+**Status:** ACCEPTED  
 **Decision class:** D2
 **Sources:** SRC-DATA-004, SRC-NET-005, SRC-NET-006
 
