@@ -16,6 +16,7 @@ from pydantic import AwareDatetime, BaseModel, ConfigDict, Field, field_validato
 
 
 SCHEMA_VERSION_V1 = "1.0.0"
+SCHEMA_VERSION_V2 = "2.0.0"
 
 
 def semantic_hash(value: Any) -> str:
@@ -47,6 +48,24 @@ class RuntimeRecordV1(StrictContractModel):
     producer_version: str = Field(min_length=1)
 
     _utc_suffix: ClassVar[str] = "_utc"
+
+    @field_validator("created_at_utc")
+    @classmethod
+    def require_created_at_utc(cls, value: datetime) -> datetime:
+        if value.utcoffset() != timedelta(0):
+            raise ValueError("timestamps must be timezone-aware UTC")
+        return value
+
+
+class RuntimeRecordV2(StrictContractModel):
+    """Common identity boundary for independently versioned V2 records."""
+
+    schema_name: str = Field(min_length=1)
+    schema_version: str = Field(default=SCHEMA_VERSION_V2, pattern=r"^2\.0\.0$")
+    record_id: UUID
+    correlation_id: UUID
+    created_at_utc: AwareDatetime
+    producer_version: str = Field(min_length=1)
 
     @field_validator("created_at_utc")
     @classmethod

@@ -1,0 +1,44 @@
+{
+  "contract_version": "LabRulesOfEngagementV1",
+  "contract_id": "BF-P2-ROE-V1",
+  "scope": "isolated_mininet_vm_only",
+  "default_state": "DISARMED",
+  "arming_requirements": [
+    "explicit_demo_mode",
+    "authorised_operator",
+    "manifest_allowlisted_scenario",
+    "host_only_management_path",
+    "no_attacker_default_route_or_non_lab_route",
+    "management_probe_passed",
+    "owned_and_foreign_ovs_inventory_recorded",
+    "cleanup_dry_run_passed",
+    "kill_switch_probe_passed"
+  ],
+  "prohibited": [
+    "host_firewall_mutation",
+    "bridged_or_public_attack_target",
+    "arbitrary_shell_or_address_input",
+    "real_credentials",
+    "unbounded_duration_rate_or_concurrency",
+    "cleanup_of_foreign_ovs_objects"
+  ],
+  "kill_switch_order": [
+    "stop_registered_generators",
+    "disable_new_decisions",
+    "revoke_owned_ovs_objects_only",
+    "restore_baseline_forwarding",
+    "verify_management_and_expected_connectivity",
+    "checkpoint_and_close_audit"
+  ],
+  "required_run_record_fields": [
+    "operator_id",
+    "environment_id",
+    "scenario_id",
+    "profile_id",
+    "preflight_report_hash",
+    "start_utc",
+    "stop_utc",
+    "generator_exit_state",
+    "cleanup_verification"
+  ]
+}

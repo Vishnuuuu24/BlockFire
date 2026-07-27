@@ -94,7 +94,10 @@ Code plus a unit test is not sufficient.
 ## Phase DoD
 
 - Every mandatory work item meets its DoD.
-- Traceability has no unverified mandatory row.
+- Every mandatory traceability row owned exclusively by the phase is verified.
+  A row shared with a later phase may remain globally `IN PROGRESS` only when
+  the completed phase's scoped evidence is registered and the remaining
+  work/test/evidence IDs are explicit.
 - Phase exit scenario passes from documented inputs.
 - Evidence bundle is sealed.
 - Owner accepts the phase after validator verification.
@@ -108,4 +111,3 @@ Code plus a unit test is not sufficient.
 - Live and backup demos use the same release artifacts.
 - Cleanup and rollback verified.
 - Known limitations included in README, dashboard, and presentation.
-

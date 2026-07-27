@@ -84,6 +84,24 @@ class AuditChainTests(unittest.TestCase):
         metadata_result = AuditVerifier().verify((type(events[0]).from_dict(metadata_tamper),))
         self.assertEqual(metadata_result.state, VerificationState.BROKEN_AT_N)
 
+    def test_insertion_and_deletion_report_exact_divergence(self) -> None:
+        """T-AUD-001: a valid-looking extra/missing record cannot be hidden."""
+        first = self.writer.append("FLOW_OBSERVED", {"flow_id": "f-1"})
+        second = self.writer.append("POLICY_DECISION", {"decision_id": "d-1"})
+        third = self.writer.append("ENFORCEMENT_RESULT", {"action_id": "a-1"})
+
+        # Repeating a structurally valid signed-in-chain event in the middle
+        # changes the expected sequence at the first inserted position.
+        inserted = AuditVerifier().verify((first, second, second, third))
+        self.assertEqual(inserted.state, VerificationState.BROKEN_AT_N)
+        self.assertEqual(inserted.broken_at_seq, 3)
+
+        # Removing a middle event leaves the retained event's sequence and
+        # predecessor hash inconsistent at the exact deletion boundary.
+        deleted = AuditVerifier().verify((first, third))
+        self.assertEqual(deleted.state, VerificationState.BROKEN_AT_N)
+        self.assertEqual(deleted.broken_at_seq, 2)
+
     def test_partial_final_record_is_not_silently_accepted(self) -> None:
         self.writer.append("FLOW_OBSERVED", {"flow_id": "f-1"})
         with self.log_path.open("ab") as stream:

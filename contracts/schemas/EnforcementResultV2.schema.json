@@ -1,0 +1,333 @@
+{
+  "$defs": {
+    "BarrierVerificationState": {
+      "enum": [
+        "ACKNOWLEDGED",
+        "NOT_ACKNOWLEDGED",
+        "NOT_REQUIRED"
+      ],
+      "title": "BarrierVerificationState",
+      "type": "string"
+    },
+    "LiveAppliedState": {
+      "enum": [
+        "APPLIED",
+        "NOT_APPLIED",
+        "FAILED",
+        "REVOKED",
+        "EXPIRED"
+      ],
+      "title": "LiveAppliedState",
+      "type": "string"
+    },
+    "PolicyAction": {
+      "enum": [
+        "ALLOW",
+        "BLOCK",
+        "RATE_LIMIT",
+        "QUARANTINE"
+      ],
+      "title": "PolicyAction",
+      "type": "string"
+    },
+    "ProbeVerificationState": {
+      "enum": [
+        "PASSED",
+        "FAILED",
+        "NOT_RUN"
+      ],
+      "title": "ProbeVerificationState",
+      "type": "string"
+    },
+    "ScopedRollbackState": {
+      "enum": [
+        "NOT_REQUIRED",
+        "SUCCEEDED",
+        "FAILED"
+      ],
+      "title": "ScopedRollbackState",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "description": "ADR-010 live-lab result; never coerced to the replay-only V1 record.",
+  "properties": {
+    "action_id": {
+      "format": "uuid",
+      "title": "Action Id",
+      "type": "string"
+    },
+    "applied_state": {
+      "$ref": "#/$defs/LiveAppliedState"
+    },
+    "backend": {
+      "const": "OVS_OPENFLOW13",
+      "default": "OVS_OPENFLOW13",
+      "title": "Backend",
+      "type": "string"
+    },
+    "barrier_replied_at_utc": {
+      "anyOf": [
+        {
+          "format": "date-time",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Barrier Replied At Utc"
+    },
+    "barrier_requested_at_utc": {
+      "anyOf": [
+        {
+          "format": "date-time",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Barrier Requested At Utc"
+    },
+    "barrier_state": {
+      "$ref": "#/$defs/BarrierVerificationState"
+    },
+    "barrier_to_probe_ms": {
+      "anyOf": [
+        {
+          "minimum": 0.0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Barrier To Probe Ms"
+    },
+    "correlation_id": {
+      "format": "uuid",
+      "title": "Correlation Id",
+      "type": "string"
+    },
+    "created_at_utc": {
+      "format": "date-time",
+      "title": "Created At Utc",
+      "type": "string"
+    },
+    "decision_id": {
+      "format": "uuid",
+      "title": "Decision Id",
+      "type": "string"
+    },
+    "decision_to_barrier_ms": {
+      "anyOf": [
+        {
+          "minimum": 0.0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Decision To Barrier Ms"
+    },
+    "enforcement_point_id": {
+      "minLength": 1,
+      "title": "Enforcement Point Id",
+      "type": "string"
+    },
+    "error_code": {
+      "anyOf": [
+        {
+          "minLength": 1,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Error Code"
+    },
+    "expires_at_utc": {
+      "anyOf": [
+        {
+          "format": "date-time",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Expires At Utc"
+    },
+    "idempotency_key": {
+      "minLength": 1,
+      "title": "Idempotency Key",
+      "type": "string"
+    },
+    "match_description": {
+      "anyOf": [
+        {
+          "minLength": 1,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Match Description"
+    },
+    "ovs_cookie": {
+      "anyOf": [
+        {
+          "pattern": "^0x[0-9a-f]{16}$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Ovs Cookie"
+    },
+    "ovs_meter_id": {
+      "anyOf": [
+        {
+          "maximum": 4294967295,
+          "minimum": 0,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Ovs Meter Id"
+    },
+    "ovs_priority": {
+      "anyOf": [
+        {
+          "minimum": 0,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Ovs Priority"
+    },
+    "ovs_table": {
+      "anyOf": [
+        {
+          "minimum": 0,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Ovs Table"
+    },
+    "ownership_id": {
+      "format": "uuid",
+      "title": "Ownership Id",
+      "type": "string"
+    },
+    "probe_result": {
+      "anyOf": [
+        {
+          "minLength": 1,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Probe Result"
+    },
+    "probe_state": {
+      "$ref": "#/$defs/ProbeVerificationState"
+    },
+    "producer_version": {
+      "minLength": 1,
+      "title": "Producer Version",
+      "type": "string"
+    },
+    "record_id": {
+      "format": "uuid",
+      "title": "Record Id",
+      "type": "string"
+    },
+    "requested_action": {
+      "$ref": "#/$defs/PolicyAction"
+    },
+    "requested_state": {
+      "const": "REQUESTED",
+      "default": "REQUESTED",
+      "title": "Requested State",
+      "type": "string"
+    },
+    "revoked": {
+      "default": false,
+      "title": "Revoked",
+      "type": "boolean"
+    },
+    "rollback_state": {
+      "$ref": "#/$defs/ScopedRollbackState"
+    },
+    "rollback_verified_at_utc": {
+      "anyOf": [
+        {
+          "format": "date-time",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Rollback Verified At Utc"
+    },
+    "schema_name": {
+      "const": "EnforcementResultV2",
+      "default": "EnforcementResultV2",
+      "title": "Schema Name",
+      "type": "string"
+    },
+    "schema_version": {
+      "const": "2.0.0",
+      "default": "2.0.0",
+      "title": "Schema Version",
+      "type": "string"
+    }
+  },
+  "required": [
+    "record_id",
+    "correlation_id",
+    "created_at_utc",
+    "producer_version",
+    "decision_id",
+    "action_id",
+    "ownership_id",
+    "idempotency_key",
+    "requested_action",
+    "enforcement_point_id",
+    "applied_state",
+    "barrier_state",
+    "probe_state",
+    "rollback_state"
+  ],
+  "title": "EnforcementResultV2",
+  "type": "object"
+}

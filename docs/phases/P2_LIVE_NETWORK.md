@@ -10,7 +10,7 @@ Replace replay source and null enforcement with isolated Mininet/OVS paths while
 
 - P2-W01 Generate the deterministic minimal role-complete topology and the optional 12-protected-plus-3-external scale profile from one manifest schema.
 - P2-W02 Implement preflight, rules of engagement, kill switch, and cleanup verification.
-- P2-W03 Configure one OVS mirror capture point, expose capture-loss counters, and reconcile OVS/interface/libpcap counts with replay extraction.
+- P2-W03 Configure one OVS IPv4 clone-to-monitor capture point (documented OpenFlow alternative to a SPAN mirror), expose capture-loss counters, and reconcile OVS-flow/interface/libpcap counts with replay extraction.
 - P2-W04 Build bounded benign scenarios.
 - P2-W05 Build allowlisted, rate-capped attack scenarios with precise ground truth.
 - P2-W06 Implement OVS enforcer with explicit OpenFlow version, tables, cookies, reserved meter/group/name namespaces, barriers, TTL, and rollback.

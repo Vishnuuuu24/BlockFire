@@ -6,7 +6,7 @@ Only the active phase is expanded here. Future phase bullets are promoted to ful
 
 | Work ID | Requirements/contracts | Owner | Assignee/reviewer | Dependencies/blocker | Exact acceptance | State | Evidence |
 |---|---|---|---|---|---|---|---|
-| P0-W01 | PRD, B-001 | Governance | — / owner | B-001 non-blocking for internal implementation | Official/current statement recorded or conservative reuse wording explicitly accepted | NOT STARTED | EV-P0-CONTRACT |
+| P0-W01 | PRD, B-001 | Governance | — / owner | B-001 non-blocking for internal implementation | Official/current statement recorded or conservative reuse wording explicitly accepted | ACCEPTED | EV-P0-CONTRACT |
 | P0-W02 | NFR-009, ADR-001, claims | Product/claims | owner / — | P0-W01 helpful | PRD and permitted/prohibited claims approved | ACCEPTED | EV-P0-CONTRACT |
 | P0-W03 | NFR-006, NFR-012, requirements/traceability | Architecture | — / owner | P0-W02 | T-PLAN-001 and T-PLAN-002 pass | ACCEPTED | EV-P0-CONTRACT |
 | P0-W04 | FR-005, ADR-002, ADR-003, data/schemas | Data | — / reviewer | P0-W10 and P0-W11 | T-CONTRACT-002 plus field-level semantic review | ACCEPTED | EV-P0-CONTRACT |
@@ -30,6 +30,21 @@ Only the active phase is expanded here. Future phase bullets are promoted to ful
 | P1-W06 | FR-014, ADR-007 | Audit/security | — / reviewer | P0-W07 | Canonical chain, checkpoint, signature, mutation, truncation, and receiver-linkage tests pass | VERIFIED | EV-P1-E2E |
 | P1-W07 | FR-020, NFR-005, NFR-008 | Runtime | — / reviewer | P1-W02..P1-W06 | Bounded replay queue, correlation propagation, and CI-safe replay exit scenario pass | VERIFIED | EV-P1-E2E |
 | P1-W08 | FR-018, NFR-001 | Runtime/governance | — / reviewer | P1-W07 | Immutable run manifest hashes config, environment, input, command, results, and artifacts | VERIFIED | EV-P1-E2E |
+
+## P2 work items
+
+| Work ID | Requirements/contracts | Owner | Assignee/reviewer | Dependencies/blocker | Exact acceptance | State | Evidence |
+|---|---|---|---|---|---|---|---|
+| P2-W01 | FR-001, FR-022, ADR-006 | Network | — / reviewer | P1 accepted | T-NET-001 minimal topology and matrix pass; scale remains optional | IN PROGRESS | EV-P2-NET |
+| P2-W02 | FR-002, NFR-003, NFR-011 | Network/security | — / reviewer | P2-W01 | T-SEC-001 preflight, route isolation, kill switch, and scoped cleanup pass | IN PROGRESS | EV-P2-NET |
+| P2-W03 | FR-003, NFR-005, NFR-008 | Runtime/network | — / reviewer | P2-W01 | One mirror, counters/reconciliation, and live/replay equivalence pass | IN PROGRESS | EV-P2-NET |
+| P2-W04 | FR-002 | Network | — / reviewer | P2-W02 | Bounded benign scenario and ground truth pass | IN PROGRESS | EV-P2-NET |
+| P2-W05 | FR-002 | Network | — / reviewer | P2-W02 | Allowlisted attack emulation, caps, and ground truth pass | IN PROGRESS | EV-P2-NET |
+| P2-W06 | FR-012, FR-013, ADR-006, ADR-010 | Network/runtime | — / reviewer | ADR-010 accepted | V2 contract plus OF13 table/cookie/barrier/TTL/rollback path pass | IN PROGRESS | EV-P2-NET |
+| P2-W07 | FR-013 | Network | — / reviewer | P2-W06 | T-NET-002 and T-NET-005 ALLOW/BLOCK apply, revoke, and restore pass | IN PROGRESS | EV-P2-NET |
+| P2-W08 | FR-013 | Network | — / reviewer | P2-W06 | T-NET-003 measured RATE_LIMIT and restoration pass | IN PROGRESS | EV-P2-NET |
+| P2-W09 | FR-021, ADR-006 | Network | — / reviewer | P2-W07, P2-W08 | T-NET-006 isolated quarantine/recovery pass, or explicit deferral | NOT STARTED | EV-P2-NET |
+| P2-W10 | NFR-002, NFR-005, NFR-008 | Runtime/network | — / reviewer | P2-W03, P2-W06 | T-PERF-001, T-FAILURE-001, and T-OBS-001 records pass | IN PROGRESS | EV-P2-NET |
 
 ## Transition format
 
@@ -60,5 +75,11 @@ Add a dated note below when an item changes:
 `2026-07-27T12:20:00+0530 | P0-W03..P0-W11 (except P0-W01) | verified/implemented states -> ACCEPTED | owner-directed completion | EV-P0-CONTRACT, EV-P0-ENV, EV-P0-CTRL, EV-P0-GIT | Owner-directed P0 completion accepted after full contract suite, environment smoke, raw-barrier lifecycle smoke, and reconciliation audit. B-001 remains non-blocking for public claims.`
 
 `2026-07-27T12:39:59+0530 | P1-W01..P1-W08 | NOT STARTED -> VERIFIED | Codex self-review | EV-P1-E2E / VER-P1-E2E-01 | `make p1-test` passed 48 tests and the sealed P1-REPLAY-20260727T070959Z golden replay produced five records per pipeline stage, 30 valid audit events, a valid signed checkpoint, a source-input manifest, and BROKEN_AT_N for a modified disposable copy. Owner phase acceptance remains pending.`
+
+`2026-07-27T15:15:00+0530 | P1-W01..P1-W08 | VERIFIED -> ACCEPTED | owner-directed final audit | EV-P1-E2E / VER-P1-E2E-02 | 49 tests passed; explicit insertion and deletion tamper cases closed the audit-coverage gap. Sealed run P1-REPLAY-20260727T151500Z reproduced five stage records, 30 valid audit events, a valid checkpoint, and a disposable-copy BROKEN_AT_N result.`
+
+`2026-07-27T14:01:29+0530 | P0-W01 | NOT STARTED -> ACCEPTED | prior owner-directed P0 acceptance reconciled | EV-P0-CONTRACT / B-001 | Conservative no-official-SIH-claim wording is accepted; B-001 remains MONITORING for branding/submission only.`
+
+`2026-07-27T14:01:29+0530 | P0-W03, P0-W09, P0-W10 | ACCEPTED -> ACCEPTED | final reproducibility audit | VER-P0-FINAL-01 / EV-P0-CONTRACT / EV-P0-CTRL / EV-P0-GIT | T-PLAN-002 semantic reconciliation, committed bootstrap verification, and a rerun T-P0-002 with exact command/source hashes closed the audit findings.`
 
 `YYYY-MM-DDTHH:MM:SSZ | WORK-ID | old -> new | actor | evidence/blocker | note`

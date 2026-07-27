@@ -1,15 +1,15 @@
 # P0-W10 Bootstrap Record
 
-**Record state:** IN PROGRESS  
+**Record state:** PASSED
 **Work/test:** P0-W10 / bootstrap harness  
 **Recorded:** 2026-07-27  
-**Working revision:** `756f1b7327f9d79e7c38ef32ab1d184e849fcb14` plus uncommitted P0 work
+**Working revision:** `e6c49e9b55cd6788b2b053d1d154b7946052a2cd`
 
 ## Safe repository inspection
 
 - This directory was already a Git checkout on `main`, tracking `origin/main`; no `git init`, clone, reset, checkout, merge, commit, or push was run.
 - The configured remote is `https://github.com/Vishnuuuu24/BlockFire.git`; `git ls-remote --heads origin` observed `refs/heads/main` at the working revision above.
-- Pre-existing uncommitted documentation changes were observed before bootstrap and are preserved. No planning artifact was replaced or deleted.
+- The original bootstrap was performed without replacing or deleting planning artifacts. Its resulting P0/P1 work is now committed at the revision above.
 
 ## Bootstrap artifacts
 
@@ -26,12 +26,13 @@ $ make docs-check
 docs-check: PASSED
 T-PLAN-001: requirement-to-test/evidence mappings are structurally complete.
 T-PLAN-002: local links and P0 authority declarations are structurally consistent.
-Scope excludes docs/history/**; semantic owner review remains required.
+Scope excludes docs/history/**. The final recorded semantic review is
+`docs/evidence/P0-FINAL-AUDIT-20260727.md`.
 ```
 
 `contract-test` and `context-contract-test` are intentionally NOT READY until their respective P0 work items provide fixtures. `scenario-contract-test` is owned by P0-W11 and now runs its supplied suite; its result is contract evidence, not bootstrap evidence. `p0-control-smoke` is intentionally NOT READY until P0-W09 supplies a scoped Linux-only procedure.
 
 ## Remaining verification
 
-- A reviewer must confirm this uncommitted bootstrap and the pre-existing documentation delta before P0-W10 can be marked `VERIFIED` or `ACCEPTED`.
-- P0 contract and direct-OVS evidence remain owned by P0-W04/P0-W05/P0-W07/P0-W09/P0-W11.
+- P0-W10 was reconciled in `docs/evidence/P0-FINAL-AUDIT-20260727.md`.
+- P0 contract and direct-OVS evidence are registered under EV-P0-CONTRACT and EV-P0-CTRL.

@@ -83,9 +83,19 @@ def authority_findings() -> list[str]:
     return findings
 
 
+def semantic_audit_findings() -> list[str]:
+    """Require a recorded T-PLAN-002 review in addition to structural checks."""
+    audit = DOCS / "evidence" / "P0-FINAL-AUDIT-20260727.md"
+    if not audit.is_file():
+        return ["T-PLAN-002 semantic audit record is missing"]
+    text = read(audit)
+    required = ("T-PLAN-002 semantic reconciliation", "No remaining", "P0-only contradiction was found")
+    return [f"T-PLAN-002 audit lacks required finding: {item}" for item in required if item not in text]
+
+
 def main() -> int:
     paths = document_paths()
-    findings = markdown_link_findings(paths) + traceability_findings() + authority_findings()
+    findings = markdown_link_findings(paths) + traceability_findings() + authority_findings() + semantic_audit_findings()
     if findings:
         print("docs-check: FAILED")
         for finding in findings:
@@ -93,7 +103,7 @@ def main() -> int:
         return 1
     print("docs-check: PASSED")
     print("T-PLAN-001: requirement-to-test/evidence mappings are structurally complete.")
-    print("Structural documentation checks passed; semantic contradiction/duplicate-authority review is still required for T-PLAN-002.")
+    print("T-PLAN-002: recorded semantic contradiction/duplicate-authority review is present.")
     print("Scope excludes docs/history/**.")
     return 0
 

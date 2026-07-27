@@ -9,7 +9,7 @@ from uuid import UUID
 
 from pydantic import AwareDatetime, Field, field_validator, model_validator
 
-from .common import RuntimeRecordV1, SCHEMA_VERSION_V1
+from .common import RuntimeRecordV1, RuntimeRecordV2, SCHEMA_VERSION_V1, SCHEMA_VERSION_V2
 from .context import NonEmptyString
 
 
@@ -120,6 +120,131 @@ class EnforcementResultV1(RuntimeRecordV1):
         if self.barrier_requested_at_utc is not None and self.barrier_replied_at_utc is not None:
             if self.barrier_replied_at_utc < self.barrier_requested_at_utc:
                 raise ValueError("barrier reply cannot precede request")
+        return self
+
+
+class LiveEnforcementBackend(str, Enum):
+    OVS_OPENFLOW13 = "OVS_OPENFLOW13"
+
+
+class LiveRequestedState(str, Enum):
+    REQUESTED = "REQUESTED"
+
+
+class LiveAppliedState(str, Enum):
+    APPLIED = "APPLIED"
+    NOT_APPLIED = "NOT_APPLIED"
+    FAILED = "FAILED"
+    REVOKED = "REVOKED"
+    EXPIRED = "EXPIRED"
+
+
+class BarrierVerificationState(str, Enum):
+    ACKNOWLEDGED = "ACKNOWLEDGED"
+    NOT_ACKNOWLEDGED = "NOT_ACKNOWLEDGED"
+    NOT_REQUIRED = "NOT_REQUIRED"
+
+
+class ProbeVerificationState(str, Enum):
+    PASSED = "PASSED"
+    FAILED = "FAILED"
+    NOT_RUN = "NOT_RUN"
+
+
+class ScopedRollbackState(str, Enum):
+    NOT_REQUIRED = "NOT_REQUIRED"
+    SUCCEEDED = "SUCCEEDED"
+    FAILED = "FAILED"
+
+
+class EnforcementResultV2(RuntimeRecordV2):
+    """ADR-010 live-lab result; never coerced to the replay-only V1 record."""
+
+    schema_name: Literal["EnforcementResultV2"] = "EnforcementResultV2"
+    schema_version: Literal[SCHEMA_VERSION_V2] = SCHEMA_VERSION_V2
+
+    decision_id: UUID
+    action_id: UUID
+    ownership_id: UUID
+    idempotency_key: NonEmptyString
+    requested_action: PolicyAction
+    backend: Literal[LiveEnforcementBackend.OVS_OPENFLOW13] = LiveEnforcementBackend.OVS_OPENFLOW13
+    enforcement_point_id: NonEmptyString
+    requested_state: Literal[LiveRequestedState.REQUESTED] = LiveRequestedState.REQUESTED
+    applied_state: LiveAppliedState
+    barrier_state: BarrierVerificationState
+    probe_state: ProbeVerificationState
+    rollback_state: ScopedRollbackState
+    ovs_cookie: Annotated[str, Field(pattern=r"^0x[0-9a-f]{16}$")] | None = None
+    ovs_table: Annotated[int, Field(strict=True, ge=0)] | None = None
+    ovs_priority: Annotated[int, Field(strict=True, ge=0)] | None = None
+    ovs_meter_id: Annotated[int, Field(strict=True, ge=0, le=0xFFFFFFFF)] | None = None
+    match_description: NonEmptyString | None = None
+    barrier_requested_at_utc: AwareDatetime | None = None
+    barrier_replied_at_utc: AwareDatetime | None = None
+    probe_result: NonEmptyString | None = None
+    decision_to_barrier_ms: Annotated[float, Field(strict=True, ge=0.0)] | None = None
+    barrier_to_probe_ms: Annotated[float, Field(strict=True, ge=0.0)] | None = None
+    rollback_verified_at_utc: AwareDatetime | None = None
+    expires_at_utc: AwareDatetime | None = None
+    revoked: bool = False
+    error_code: NonEmptyString | None = None
+
+    @field_validator("barrier_requested_at_utc", "barrier_replied_at_utc", "rollback_verified_at_utc", "expires_at_utc")
+    @classmethod
+    def require_optional_utc(cls, value: datetime | None) -> datetime | None:
+        if value is not None and value.utcoffset() != timedelta(0):
+            raise ValueError("timestamps must be timezone-aware UTC")
+        return value
+
+    @model_validator(mode="after")
+    def require_live_semantics(self) -> "EnforcementResultV2":
+        dynamic = self.requested_action in {PolicyAction.BLOCK, PolicyAction.RATE_LIMIT, PolicyAction.QUARANTINE}
+        ovs_fields = (self.ovs_cookie, self.ovs_table, self.ovs_priority, self.match_description)
+        if dynamic and any(value is None for value in ovs_fields):
+            raise ValueError("dynamic live action requires exact OVS ownership and match metadata")
+        if self.requested_action is PolicyAction.RATE_LIMIT and self.ovs_meter_id is None:
+            raise ValueError("RATE_LIMIT requires an OVS meter id")
+        if self.requested_action is not PolicyAction.RATE_LIMIT and self.ovs_meter_id is not None:
+            raise ValueError("only RATE_LIMIT may carry an OVS meter id")
+        if self.requested_action is PolicyAction.ALLOW:
+            if any(value is not None for value in ovs_fields) or self.ovs_meter_id is not None or self.expires_at_utc is not None:
+                raise ValueError("ALLOW cannot claim a dynamic OVS object")
+            if self.barrier_state is not BarrierVerificationState.NOT_REQUIRED:
+                raise ValueError("ALLOW has no flow modification and therefore no barrier")
+        if self.applied_state is LiveAppliedState.APPLIED:
+            if self.error_code is not None or self.probe_state is not ProbeVerificationState.PASSED:
+                raise ValueError("an applied action requires a passed probe and no error")
+            required_barrier = BarrierVerificationState.NOT_REQUIRED if self.requested_action is PolicyAction.ALLOW else BarrierVerificationState.ACKNOWLEDGED
+            if self.barrier_state is not required_barrier:
+                raise ValueError("applied action has incomplete barrier state")
+            if self.requested_action is not PolicyAction.ALLOW and (self.decision_to_barrier_ms is None or self.barrier_to_probe_ms is None):
+                raise ValueError("dynamic applied action requires monotonic barrier/probe durations")
+        if self.applied_state in {LiveAppliedState.NOT_APPLIED, LiveAppliedState.FAILED}:
+            if self.error_code is None:
+                raise ValueError("failed application requires a non-secret error code")
+            if self.probe_state is ProbeVerificationState.PASSED:
+                raise ValueError("failed application cannot claim a verified probe")
+        if self.barrier_state is BarrierVerificationState.ACKNOWLEDGED:
+            if self.barrier_requested_at_utc is None or self.barrier_replied_at_utc is None:
+                raise ValueError("acknowledged barrier requires request and reply timestamps")
+        if self.barrier_requested_at_utc is not None and self.barrier_replied_at_utc is not None and self.barrier_replied_at_utc < self.barrier_requested_at_utc:
+            raise ValueError("barrier reply cannot precede request")
+        if self.probe_state is ProbeVerificationState.NOT_RUN and self.probe_result is not None:
+            raise ValueError("unrun probe cannot claim a result")
+        if self.probe_state is not ProbeVerificationState.NOT_RUN and self.probe_result is None:
+            raise ValueError("run probe requires a summary")
+        if self.revoked != (self.applied_state in {LiveAppliedState.REVOKED, LiveAppliedState.EXPIRED}):
+            raise ValueError("revocation flag must match revoked or expired state")
+        if self.applied_state in {LiveAppliedState.REVOKED, LiveAppliedState.EXPIRED}:
+            if self.rollback_state is not ScopedRollbackState.SUCCEEDED or self.rollback_verified_at_utc is None:
+                raise ValueError("revoked or expired action requires successful scoped rollback evidence")
+            if self.error_code is not None:
+                raise ValueError("successful rollback cannot carry an error")
+        if self.rollback_state is ScopedRollbackState.SUCCEEDED and self.rollback_verified_at_utc is None:
+            raise ValueError("successful rollback requires its verification time")
+        if self.rollback_state is not ScopedRollbackState.SUCCEEDED and self.rollback_verified_at_utc is not None:
+            raise ValueError("only a successful rollback carries verification time")
         return self
 
 

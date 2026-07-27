@@ -15,6 +15,7 @@ The owner accepted this planning baseline on 2026-07-27. Implementation must not
 | ADR-007 | Tamper-evident audit and external checkpoints | ACCEPTED |
 | ADR-008 | Runtime and stack freeze process | ACCEPTED |
 | ADR-009 | Safe control API and demo mutation | ACCEPTED |
+| ADR-010 | Live enforcement result contract | ACCEPTED |
 
 ## Open decisions
 

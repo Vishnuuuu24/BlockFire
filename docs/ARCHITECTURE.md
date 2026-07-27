@@ -109,7 +109,7 @@ All rules use a BlockFire cookie namespace, TTL, idempotency key, and rollback r
 
 Reference namespace proposal to validate in P0:
 
-- bridge: `s_core`;
+- bridge: `sw-core`;
 - tables: safety `0`, mitigation `10`, baseline `20`;
 - priorities: safety `40000–40999`, mitigation `30000–39999`, baseline miss `0`;
 - cookie: `0xB10CF10000000000/0xFFFFFFFF00000000`, lower 32 bits are the action ID;
@@ -120,7 +120,7 @@ Table 0 explicitly preserves manifest-listed management and required ARP/control
 
 ### Capture placement
 
-OVS SPAN/`ovs-tcpdump` mirrors zone-boundary traffic to the capture process. Raw PCAP persistence is independent of the scoring queue so scoring overload does not automatically erase packet evidence, but capture is not assumed lossless. The pipeline records interface/kernel/libpcap drops, file-write failures, rotation state, and OVS-versus-capture count reconciliation. Any mismatch sets `capture_degraded`; the evidence bundle states whether capture is pre- or post-enforcement. Queue saturation has its own visible degraded state and counters.
+The P2 lab installs one cookie-owned OpenFlow-13 IPv4 clone flow in table 10 that outputs each selected packet to `bfmon0` before continuing to table 20. This is the documented OVS capture alternative to a SPAN mirror: its OpenFlow monitor-port counter, raw monitor-interface receive counter, and all-Ethernet libpcap record count describe the same envelope. The evidence bundle then derives an IPv4-only PCAP for the frozen replay reader and records the explicit non-IPv4 exclusion count. Raw PCAP persistence is independent of the scoring queue so scoring overload does not automatically erase packet evidence, but capture is not assumed lossless. The pipeline records interface/kernel/libpcap drops, file-write failures, rotation state, and OVS-versus-capture count reconciliation. Any mismatch sets `capture_degraded`; the evidence bundle states whether capture is pre- or post-enforcement. Queue saturation has its own visible degraded state and counters.
 
 ### Audit architecture
 

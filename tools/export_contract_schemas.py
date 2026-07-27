@@ -20,7 +20,7 @@ from blockfire.contracts.context import (  # noqa: E402
 )
 from blockfire.contracts.flow import FlowFeaturesV1, FlowRecordV1  # noqa: E402
 from blockfire.contracts.evidence import ThreatVerdictV1  # noqa: E402
-from blockfire.contracts.policy import EnforcementResultV1, PolicyDecisionV1  # noqa: E402
+from blockfire.contracts.policy import EnforcementResultV1, EnforcementResultV2, PolicyDecisionV1  # noqa: E402
 
 
 def main() -> None:
@@ -34,6 +34,7 @@ def main() -> None:
         ThreatVerdictV1,
         PolicyDecisionV1,
         EnforcementResultV1,
+        EnforcementResultV2,
     ):
         output = OUTPUT_ROOT / f"{model.__name__}.schema.json"
         output.write_text(

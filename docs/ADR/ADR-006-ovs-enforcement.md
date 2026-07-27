@@ -12,6 +12,9 @@ The original plan inserted host `iptables FORWARD` rules even though destination
 
 - OVS zone boundaries are the sole core-release policy-enforcement point.
 - OpenFlow 1.3 is configured explicitly; every `ovs-ofctl` invocation uses `-O OpenFlow13`.
+- `sw-core` is the canonical, manifest-owned name of the core enforcement
+  bridge. Earlier `s_core` wording was a pre-freeze proposal and is
+  superseded; no P2 component may target it as an alias.
 - Reference pipeline: table 0 safety/control allowances, table 10 dynamic mitigation, table 20 baseline forwarding. Exact topology support is verified during P0.
 - Safety priorities are reserved above dynamic priorities; table misses go forward to the next table and the baseline table owns ordinary forwarding.
 - BlockFire flow cookies use one reserved 32-bit namespace prefix plus a 32-bit action ID. Meter/group IDs, mirror names, monitor/quarantine ports, and tables have separately reserved project namespaces.

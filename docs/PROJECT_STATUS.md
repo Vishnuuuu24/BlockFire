@@ -1,8 +1,8 @@
 # Project Status
 
 **Snapshot date:** 2026-07-27
-**Overall state:** `VERIFIED` — P1 deterministic replay vertical slice; owner acceptance pending
-**Active phase:** P1 — Replay Vertical Slice
+**Overall state:** `IN PROGRESS` — P1 replay vertical slice accepted; P2 live-lab implementation and evidence are in progress
+**Active phase:** P2 — Safe Live Network and Enforcement
 **Code state:** CI-safe golden-PCAP replay runtime, deterministic stub evidence/policy, `NullEnforcer`, canonical audit chain, and checkpoint receiver are verified locally. No trained model, API/dashboard, or live OVS enforcement implementation exists.
 **Repository state:** Existing local Git checkout on `main` tracks `origin/main`; P0 bootstrap is uncommitted and under review (EV-P0-GIT).
 
@@ -20,10 +20,10 @@
 
 P0 was accepted on 2026-07-27 after the owner-directed completion request, contract-suite verification, host-only Mininet/OVS smoke, and T-P0-002 raw-barrier lifecycle evidence. P1 remains subject to its own entry gate.
 
-## P1 verification
+## P1 acceptance
 
-- `make p1-test` passed 48 tests: flow/window/30-feature golden math, strict runtime-contract fixtures/schema exports, deterministic threat/context/policy paths, bounded-queue failure, null enforcement, audit mutation/truncation/reorder/signature cases, and existing P0 contracts.
-- `tools/replay_golden.py` produced `P1-REPLAY-20260727T070959Z`: five schema-valid flow/feature/evidence/decision/enforcement records, 30 audit events, a valid Ed25519 checkpoint, and `BROKEN_AT_N` at sequence 1 for a modified disposable audit copy. The authoritative audit was not mutated.
+- `make p1-test` passed 49 tests: flow/window/30-feature golden math, strict runtime-contract fixtures/schema exports, deterministic threat/context/policy paths, bounded-queue failure, null enforcement, and audit edit/insert/delete/reorder/truncation/signature/unanchored-tail cases.
+- `tools/replay_golden.py` produced `P1-REPLAY-20260727T151500Z`: five schema-valid flow/feature/evidence/decision/enforcement records, 30 audit events, a valid Ed25519 checkpoint, and `BROKEN_AT_N` at sequence 1 for a modified disposable audit copy. The authoritative audit was not mutated.
 - The checkpoint receiver run is a local CI test receiver, not evidence of a deployed separate host receiver. The Linux VM has not been used for P1 replay validation because its SSH host key is not yet trusted by this Mac.
 
 ## Monitored, non-blocking inputs
@@ -46,8 +46,8 @@ P0 was accepted on 2026-07-27 after the owner-directed completion request, contr
 
 ## Next executable work
 
-1. Owner reviews and accepts or returns P1 evidence under `docs/evidence/P1-REPLAY-20260727/`.
-2. Begin P2 only after P1 is accepted; its live enforcement evidence is distinct from P1 replay evidence.
+1. Complete P2 implementation and live-lab verification. Its live enforcement evidence is distinct from P1 replay evidence.
+2. Resolve the P0 audit evidence-reproducibility finding before representing P0 as fully independently rerun.
 
 ## Evidence boundary
 
